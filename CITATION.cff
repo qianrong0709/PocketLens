@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: Please cite the Digital Discovery review when using PocketLens.
+type: software
+title: PocketLens
+authors:
+- family-names: Qian
+  given-names: Rong
+repository-code: https://github.com/qianrong0709/PocketLens
+url: https://qianrong0709.github.io/PocketLens/
+preferred-citation:
+  type: article
+  title: 'Pocket-based 3D molecular generation: binding-environment representations and pocket adaptability'
+  authors:
+  - family-names: Qian
+    given-names: Rong
+  - family-names: Zhu
+    given-names: Tingfei
+  - family-names: Yi
+    given-names: Jiacai
+  - family-names: Chen
+    given-names: Woruo
+  - family-names: Wang
+    given-names: Lei
+  - family-names: Duan
+    given-names: Yanjing
+  - family-names: Zhang
+    given-names: Ling
+  - family-names: Liu
+    given-names: Jin
+  - family-names: Lyu
+    given-names: Aiping
+  - family-names: Cao
+    given-names: Dongsheng
+  - family-names: Huang
+    given-names: Bo
+  journal: Digital Discovery
+  doi: 10.1039/D6DD00558F
+  year: 2027

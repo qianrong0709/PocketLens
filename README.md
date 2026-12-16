@@ -2,6 +2,8 @@
 
 # PocketLens
 
+[![Atlas tests and build](https://github.com/qianrong0709/PocketLens/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/qianrong0709/PocketLens/actions/workflows/checks.yml) · [Contributing](CONTRIBUTING.md)
+
 PocketLens is the interactive companion to our review in *Digital Discovery*.
 
 **[Pocket-based 3D molecular generation: binding-environment representations and pocket adaptability](https://doi.org/10.1039/D6DD00558F)**  
