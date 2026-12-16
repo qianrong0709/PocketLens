@@ -1,6 +1,17 @@
+![PocketLens](.github/cover.jpg)
+
 # PocketLens
 
 A source-linked atlas of pocket-based 3D molecular generation, accompanying *From Geometry towards Field and Dynamics: A Review of Pocket-Based 3D Molecular Generation*.
+
+[Explore PocketLens](https://qianrong0709.github.io/PocketLens/) · [Method records](src/data/atlas.json) · [Run locally](#development)
+
+### A first comparison
+
+1. Choose one design task in Methods Explorer. Filter by the inputs available at inference time.
+2. Compare two configurations for that task. Check whether each method needs a reference ligand or a particular pocket state before comparing its reported results.
+3. Follow the evidence links to the original papers. Treat an unreported input as unknown.
+4. Open the CDK2 viewer and compare the apo and bound surfaces to see which regions change between structures.
 
 ## Explore
 
@@ -30,7 +41,7 @@ npm run preview
 
 The deployment workflow builds for the `/PocketLens/` repository path and publishes the resulting static files. In the repository settings, select **Pages → Source → GitHub Actions**. Pushes to `main` then redeploy the site.
 
-The intended public address is https://qianrong0709.github.io/PocketLens/ once deployment succeeds.
+The live atlas is available at https://qianrong0709.github.io/PocketLens/.
 
 ## Data and structures
 
