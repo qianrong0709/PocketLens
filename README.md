@@ -2,7 +2,13 @@
 
 # PocketLens
 
-A source-linked atlas of pocket-based 3D molecular generation, accompanying *From Geometry towards Field and Dynamics: A Review of Pocket-Based 3D Molecular Generation*.
+PocketLens is the interactive companion to our review in *Digital Discovery*.
+
+**[Pocket-based 3D molecular generation: binding-environment representations and pocket adaptability](https://doi.org/10.1039/D6DD00558F)**  
+Rong Qian, Tingfei Zhu, Jiacai Yi, Woruo Chen, Lei Wang, Yanjing Duan, Ling Zhang, Jin Liu, Aiping Lyu, Dongsheng Cao and Bo Huang  
+[DOI 10.1039/D6DD00558F](https://doi.org/10.1039/D6DD00558F)
+
+The review asks two questions. What information about a binding environment does a model use? How much freedom does the protein have to adapt as a molecule is generated? Use the atlas to compare these choices across methods, then follow each record back to its source.
 
 [Explore PocketLens](https://qianrong0709.github.io/PocketLens/) · [Method records](src/data/atlas.json) · [Run locally](#development)
 
