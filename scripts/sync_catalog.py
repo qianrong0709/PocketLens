@@ -47,6 +47,7 @@ def convert(data, prior):
         return key
 
     add(data["review"], "pocketlens-review", data["review_title"], "paper", "Digital Discovery · 2026")
+    reviewed = {r["method_id"]: r["audit"] for r in data["records"] if "audit" in r}
     for m in data["methods"]:
         key = m["id"]
         if key in methods:
@@ -55,11 +56,20 @@ def convert(data, prior):
         paper = add(m["paper"], key + "-paper", m["title"], "paper", f"{m['source_type']} · {m['year']}", local)
         code = add(m["code"], key + "-code", m["name"] + " repository", "code",
                    "Repository record · execution and weights unverified") if m["code"] else None
+        access = "Public" if code else "Unknown"
+        if key in reviewed:
+            entry = reviewed[key]["entry"]
+            if entry["status"] == "on_request":
+                access = "By request"
+            elif entry["status"] == "unverified" and code:
+                access = "Task unverified"
+            elif entry["status"] == "code_reviewed" and not code:
+                access = "Supplement"
         methods[key] = {
             **{k: v for k, v in m.items() if k not in ("code", "paper")},
             "familyLabel": data["families"][m["family"]],
             "sourceId": paper, "codeSourceId": code, "repo": m["code"],
-            "code": "Public" if code else "Unknown", "replication": "Not run by the Atlas",
+            "code": access, "replication": "Not run by the Atlas",
             "localReferenceIds": local,
         }
     for row in data["records"]:
@@ -74,11 +84,23 @@ def convert(data, prior):
             "notes": row["notes"], "limitations": row["limitations"], "inputScope": row["input_scope"],
         }
 
+        if "audit" in row:
+            audit = row["audit"]
+            for dimension in data["audit_fields"]:
+                field = audit[dimension]
+                if (field["status"] not in data["audit_levels"] or not field["detail"] or not field["sources"]
+                        or not all(r["source"].startswith("https://") and r["locator"] for r in field["sources"])):
+                    raise ValueError(f"Incomplete evidence in {row['id']}: {dimension}")
+            config["audit"] = audit
+            config["auditLabels"] = {
+                k: data["audit_levels"][audit[k]["status"]] for k in data["audit_fields"]
+            }
+
         def trace(ref):
             url = ref["source"]
             if url not in indexed:
                 parsed = urlparse(url)
-                code = parsed.hostname == "github.com"
+                code = parsed.hostname == "github.com" or parsed.path.endswith(".zip")
                 key = m["id"] + "-" + sha256(url.encode()).hexdigest()[:12]
                 label = parsed.path.split("/")[-1] + (" " + parsed.fragment if parsed.fragment else "")
                 version = "Evidence link · " + parsed.hostname
@@ -102,7 +124,8 @@ def convert(data, prior):
     if len(configs) != len({c["id"] for c in configs}) or set(methods) != {c["methodId"] for c in configs}:
         raise ValueError("Duplicate configuration or missing method")
     return {
-        "siteName": prior["siteName"], "schemaVersion": "2.1", "version": updated.replace("-", "."),
+        "auditFields": data["audit_fields"], "auditLevels": data["audit_levels"], "auditDate": data["audit_date"],
+        "siteName": prior["siteName"], "schemaVersion": "2.2", "version": updated.replace("-", "."),
         "siteUpdatedAt": updated, "curationDate": updated, "literatureCutoff": data["curation_date"],
         "cutoffNote": data["scope"], "reviewTitle": data["review_title"], "review": data["review"],
         "reviewStatus": "Published in Digital Discovery · Tables 1 and 4 mapped",

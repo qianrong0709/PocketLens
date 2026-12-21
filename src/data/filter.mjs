@@ -1,5 +1,7 @@
 export const filterDefinitions = [
   ['task','Task'], ['family','Review family'], ['reviewTable','Review table'],
+  ['audit','Reproducibility review'], ['entry','Entry point evidence'], ['weights','Weight evidence'],
+  ['split','Split evidence'], ['protocol','Protocol evidence'],
   ['inputScope','Input evidence'], ['representations','Pocket representation'],
   ['inputs','Inference input'], ['inputState','Input structure state'],
   ['pocketTreatment','Pocket / flexibility treatment'], ['framework','Generative framework'],
@@ -7,6 +9,10 @@ export const filterDefinitions = [
 ];
 
 export function fieldValues(config, field, methods) {
+  if (field === 'audit') return [config.audit ? 'Reviewed' : 'Outside review'];
+  if (['entry','weights','split','protocol'].includes(field)) {
+    return [config.auditLabels?.[field] ?? 'Outside review'];
+  }
   if (field === 'inputScope') return [config.scopeLabel];
   if (['code', 'family', 'reviewTable'].includes(field)) {
     const method = methods.find(m => m.id === config.methodId);
@@ -31,7 +37,8 @@ export function filterConfigurations(configs, methods, filters = {}, query = '')
     if (configID && configID !== c.id) return false;
     if (q && !exact && !configID) {
       const text = [c.id, m?.name, ...(m?.aliases ?? []), m?.title, m?.summary, c.label, c.notes,
-        c.atomCount?.value, ...c.evidence.map(e => e.statement),
+        c.atomCount?.value, c.dataset?.value, c.dockingProtocol?.value,
+        ...Object.values(c.audit ?? {}).map(note => note.detail ?? ''), ...c.evidence.map(e => e.statement),
         ...filterDefinitions.flatMap(([f]) => fieldValues(c, f, methods))].join(' ');
       if (!folded(text).includes(q)) return false;
     }

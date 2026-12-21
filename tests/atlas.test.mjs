@@ -31,7 +31,13 @@ test('SeFMol is not classified as flexible protein; benchmark resources are not 
 });
 test('served JSON equals the curated source and exact docking modes are never fabricated',()=>{
  assert.deepEqual(JSON.parse(readFileSync(new URL('../public/data/atlas.json',import.meta.url))),data);
- assert(configurations.every(c=>c.dockingProtocol.status==='unknown'));
+ for (const c of configurations) {
+   if (c.dockingProtocol.status === 'unknown') continue;
+   assert.equal(c.audit?.protocol.status, c.dockingProtocol.status);
+   const url = sources.find(s => s.id === c.dockingProtocol.sourceId)?.url;
+   assert(c.audit.protocol.sources.some(ref => ref.source === url));
+ }
+ assert.equal(configurations.find(c=>c.id==='diffint-hbond').dockingProtocol.status,'unknown');
 });
 
 test('one paper per method and complete evidence for all configurations', () => {
@@ -66,5 +72,42 @@ test('family, input scope and aliases select the intended workflows', () => {
   assert.equal(search('OMTRA').length, 3);
   assert.equal(search('DynamicFlow', {inputState:'Apo'}).length, 0);
   assert.equal(new Set(search('', {family:'Pocket adaptability'}).map(c=>c.methodId)).size, 4);
-  assert.equal(search('ED2Mol', {inputScope:'Paper conditions'}).length, 1);
+  assert.equal(search('ED2Mol', {inputScope:'Entry point'}).length, 1);
+});
+
+test('four-part audit preserves links and separates missing files from unaudited methods', () => {
+  const get = f => filterConfigurations(configurations, methods, f);
+  const audited = get({audit:'Reviewed'});
+  assert.equal(audited.length, 26);
+  assert.equal(get({audit:'Outside review'}).length, 48);
+  assert.equal(get({audit:'Reviewed',inputScope:'Entry point'}).length,19);
+  assert.equal(get({weights:'File listed'}).length,15);
+  assert.equal(get({weights:'Unverified'}).length,8);
+  assert.deepEqual(get({audit:'Outside review',weights:'Unverified'}),[]);
+  for (const c of audited) {
+    for(const f of ['entry','weights','split','protocol']){
+      const note=c.audit[f];
+      assert.equal(c.auditLabels[f],data.auditLevels[note.status]);
+      assert(data.auditLevels[note.status] && note.detail && note.sources.length);
+      assert(note.sources.every(s=>s.source.startsWith('https://') && s.locator));
+    }
+  }
+});
+test('entry, weights, split and protocol filters intersect on the same workflow', () => {
+  const criteria = {entry:'Code inspected',weights:'File listed',split:'Code inspected',protocol:'Code inspected'};
+  const ids = f => filterConfigurations(configurations, methods, f).map(c => c.methodId).sort();
+  assert.deepEqual(ids(criteria),['conditar','decompopt','ipdiff','irdiff','kgdiff']);
+  assert.deepEqual(ids({split:'Unverified'}),['difffbdd']);
+  assert.equal(ids({protocol:'Paper reports'}).length,17);
+});
+test('route-specific caveats and evidence search survive conversion', () => {
+  const by = q => filterConfigurations(configurations, methods, {}, q);
+  assert.deepEqual(by('6SD9').map(c=>c.methodId),['dynamicflow']);
+  assert(by('GraphBP')[0].inputs.value.includes('Reference ligand'));
+  assert(by('ED2Mol')[0].inputs.value.includes('Pocket center'));
+  assert.equal(by('EDMolGPT')[0].audit.weights.status,'file_listed');
+  assert.equal(by('MolCode')[0].audit.entry.status,'unverified');
+  assert.equal(by('DiffFBDD')[0].audit.split.status,'unverified');
+  assert.equal(methods.find(m=>m.id==='cbyg').code,'Supplement');
+  assert.equal(methods.find(m=>m.id==='wang-ed').code,'By request');
 });

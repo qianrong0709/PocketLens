@@ -25,3 +25,18 @@
 .config-detail .configuration-flow p, .claim-grid dd, .facet fieldset label span { overflow-wrap: anywhere; }
 .explorer-table small.scope-label { display: block; color: #09665f; font-weight: 600; margin-top: .25rem; }
 .method-card .scope-label { color: #09665f; }
+
+.audit-links { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin: 0 0 1.7rem; font-size: .9rem; }
+.audit-links a, .audit-references a, .audit-cell summary { color: #08665f; cursor: pointer; font-weight: 600; }
+.audit-links a:hover, .audit-references a:hover { text-decoration: underline; }
+.audit-panel { margin: 1.8rem 0; }
+.audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem),1fr)); gap: .8rem; margin-top: 1rem; }
+.audit-grid > section { border: 1px solid #ccdfde; background: #f7fbfb; padding: clamp(.9rem, 2vw, 1.35rem); border-radius: 12px; }
+.audit-grid h3 { margin: 0 0 .6rem; font-size: 1.08rem; }
+.audit-grid p, .audit-cell p { color: #2b4356; font-size: .93rem; line-height: 1.55; margin: .7rem 0; overflow-wrap: anywhere; }
+.audit-level { display: inline-block; padding: .24rem .58rem; border-radius: 5px; background: #e4eef8; color: #234d72; font-size: .8rem; font-weight: 650; }
+.audit-level.file_listed, .audit-level.code_reviewed { background: #daefeb; color: #07554f; }
+.audit-level.partial, .audit-level.unverified, .audit-level.on_request { background: #f9ead3; color: #774511; }
+.audit-references { list-style: none; margin: .4rem 0 0; padding: 0; }
+.audit-references li { padding: .18rem 0; line-height: 1.4; font-size: .82rem; overflow-wrap: anywhere; }
+.audit-cell .audit-level { display: none; }

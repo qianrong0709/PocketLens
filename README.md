@@ -18,7 +18,9 @@ The review asks two questions. What information about a binding environment does
 
 The 2026-12-21 catalog covers **59 methods and 74 configurations**. [Table 1](https://qianrong0709.github.io/PocketLens/#/methods?reviewTable=Table+1) maps to 29 core methods. [The review map](https://qianrong0709.github.io/PocketLens/#/review-map) lists PGMG and ECloudGen separately alongside PocketGPT from the text. These three generate molecular strings and are excluded from the core count. [Table 4](https://qianrong0709.github.io/PocketLens/#/methods?reviewTable=Table+4) links eight study comparisons to their evaluation settings.
 
-Choose a primary family from the review or inspect a particular configuration. Families beyond Table 1 are editorial assignments. Input evidence distinguishes an entry point checked in code or documentation (29), an original Atlas record (19), and paper-level conditions only (26). Treat the last group as incomplete for setup. Selective updates extend the original 2026-10-04 collection.
+Choose a primary family from the review or inspect a particular configuration. Families beyond Table 1 are editorial assignments. Input evidence distinguishes configuration-specific code or instructions (48), original Atlas records (19) and paper-level conditions only (7). Treat the last group as incomplete for setup. Selective updates extend the original 2026-10-04 collection.
+
+[Explore the 26 reviewed configurations](https://qianrong0709.github.io/PocketLens/#/methods?audit=Reviewed) or [filter for weight listings](https://qianrong0709.github.io/PocketLens/#/methods?weights=File+listed). Open a configuration or expand a comparison cell for its inference entry, checkpoint, split and evaluation sources. [The evidence notes](https://github.com/qianrong0709/AIDD-Skills/blob/main/skills/pocketlens/references/reproducibility.md) cover the original 26 paper-level records. No checkpoint was loaded. The other 48 configurations are outside this review.
 
 ### A first comparison
 
