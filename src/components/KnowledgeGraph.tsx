@@ -36,7 +36,7 @@ export default function KnowledgeGraph({
   onSelect,
   height = 560,
 }: {
-  onSelect?: (node: { label: string; type: NodeType; slug?: string }) => void;
+  onSelect?: (node: { id: string; label: string; type: NodeType; slug?: string }) => void;
   height?: number;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -119,7 +119,10 @@ export default function KnowledgeGraph({
         context.stroke();
       }
 
-      for (const node of nodes) {
+      const boxes: {left:number; top:number; right:number; bottom:number}[] = [];
+      // Give the focused configuration priority, then avoid collisions as the graph grows.
+      const order = hovered ? [hovered, ...nodes.filter(n => n.id !== hovered?.id)] : nodes;
+      for (const node of order) {
         const x = node.x * rect.width;
         const y = node.y * rect.height;
         const active = hovered?.id === node.id;
@@ -140,6 +143,8 @@ export default function KnowledgeGraph({
           context.stroke();
         }
 
+        context.globalAlpha = 1;
+        if (!lit) continue;
         const isHub = node.type !== "method";
         context.fillStyle = active ? "#17233d" : isHub ? "#263555" : "#53617d";
         context.font = `${isHub ? 650 : 500} ${isHub ? 13 : 12}px var(--font-geist-sans), sans-serif`;
@@ -147,9 +152,14 @@ export default function KnowledgeGraph({
         context.textBaseline = "top";
         // Nudge labels back inside the canvas instead of letting nodes near the
         // edge render half a word off-screen.
-        const half = context.measureText(node.label).width / 2;
+        const width = Math.min(rect.width - 10, context.measureText(node.label).width);
+        const half = width / 2;
         const labelX = Math.max(half + 4, Math.min(rect.width - half - 4, x));
-        context.fillText(node.label, labelX, y + radius + 6);
+        const top = Math.min(rect.height - 18, y + radius + 6);
+        const left = labelX - half - 4, right = labelX + half + 4, bottom = top + 18;
+        if (!active && boxes.some(b => left < b.right && right > b.left && top < b.bottom && bottom > b.top)) continue;
+        boxes.push({left, top, right, bottom});
+        context.fillText(node.label, labelX, top, width);
         context.globalAlpha = 1;
       }
     };
@@ -194,7 +204,7 @@ export default function KnowledgeGraph({
       dragging = null;
       if (node) {
         setFocus(`${node.label} — ${NODE_TYPE_LABELS[node.type]}`);
-        onSelectRef.current?.({ label: node.label, type: node.type, slug: node.slug });
+        onSelectRef.current?.({ id: node.id, label: node.label, type: node.type, slug: node.slug });
       }
       draw();
     };

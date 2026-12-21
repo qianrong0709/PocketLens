@@ -1,0 +1,27 @@
+.review-evidence {
+  margin: 2rem 0;
+  padding: clamp(1rem, 3vw, 2.1rem);
+  border: 1px solid #cbdedc;
+  border-radius: 16px;
+  color: #1f3849;
+  background: #f4faf9;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.review-evidence h2, .review-evidence h3 { margin: .5rem 0; }
+.review-evidence p { max-width: 80ch; margin: .45rem 0; }
+.review-evidence a { color: #0b655f; font-weight: 600; }
+.review-evidence a:hover, .review-evidence a:focus-visible { text-decoration: underline; }
+.review-entries { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem),1fr)); gap: 1rem; margin: 1.2rem 0 1.8rem; }
+.review-entries a { padding: 1.1rem; background: white; border: 1px solid #cbdedc; border-radius: 10px; }
+.review-entries a:hover { border-color: #0b655f; }
+.review-evidence span { display: block; margin-top: .4rem; color: #435970; font-weight: 400; font-size: .93rem; }
+.review-evidence ul { padding: 0; list-style: none; margin-bottom: 0; }
+.review-evidence li { padding: .9rem 0; border-top: 1px solid #d9e6e4; font-size: .9rem; }
+.review-evidence.method-evidence { margin: 1rem 0; padding: 1.2rem 1.4rem; }
+.evidence-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.25rem; font-size: .91rem; }
+.study-note { margin-top: 1rem; padding: .8rem 0 0; border-top: 1px solid #cbdedc; }
+.study-note small, .evidence-row small { color: #486073; font-size: .85rem; }
+.config-detail .configuration-flow p, .claim-grid dd, .facet fieldset label span { overflow-wrap: anywhere; }
+.explorer-table small.scope-label { display: block; color: #09665f; font-weight: 600; margin-top: .25rem; }
+.method-card .scope-label { color: #09665f; }

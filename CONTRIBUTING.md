@@ -14,6 +14,6 @@ npm test
 npm run build:pages
 ```
 
-Keep src/data/atlas.json and public/data/atlas.json in sync. For viewer changes, include the structure ID and a screenshot.
+For method changes, update the shared AIDD-Skills catalog and run the [offline converter and drift check](README.md#data-and-structures). For viewer changes, include the structure ID and a screenshot.
 
 Submit a focused pull request with the commands you ran, results and remaining limitations. Use only redistributable examples. Do not attach private research data or credentials.

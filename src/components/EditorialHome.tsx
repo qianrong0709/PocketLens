@@ -21,7 +21,7 @@ export function EditorialHome() {
       <MolecularViewer hero />
     </section>
 
-    <div className="editorial-review-reference"><span>THE REVIEW</span><a href="#/about">{atlas.reviewTitle}</a></div>
+    <div className="editorial-review-reference"><span>THE REVIEW</span><a href={atlas.review} target="_blank" rel="noreferrer">{atlas.reviewTitle}</a></div>
 
     <section className="editorial-perspectives">
       <div className="editorial-section-heading"><div><p className="editorial-eyebrow">READING THE LANDSCAPE</p><h2>Three perspectives on the pocket.</h2></div><p>Follow a concept into the review, then examine the conditions and evidence of individual methods.</p></div>

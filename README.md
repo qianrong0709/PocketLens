@@ -14,6 +14,12 @@ The review asks two questions. What information about a binding environment does
 
 [Explore PocketLens](https://qianrong0709.github.io/PocketLens/) · [Method records](src/data/atlas.json) · [Run locally](#development)
 
+### Catalog coverage
+
+The 2026-12-21 catalog covers **59 methods and 74 configurations**. [Table 1](https://qianrong0709.github.io/PocketLens/#/methods?reviewTable=Table+1) maps to 29 core methods. [The review map](https://qianrong0709.github.io/PocketLens/#/review-map) lists PGMG and ECloudGen separately alongside PocketGPT from the text. These three generate molecular strings and are excluded from the core count. [Table 4](https://qianrong0709.github.io/PocketLens/#/methods?reviewTable=Table+4) links eight study comparisons to their evaluation settings.
+
+Choose a primary family from the review or inspect a particular configuration. Families beyond Table 1 are editorial assignments. Input evidence distinguishes an entry point checked in code or documentation (29), an original Atlas record (19), and paper-level conditions only (26). Treat the last group as incomplete for setup. Selective updates extend the original 2026-10-04 collection.
+
 ### A first comparison
 
 1. Choose one design task in Methods Explorer. Filter by the inputs available at inference time.
@@ -53,7 +59,17 @@ The live atlas is available at https://qianrong0709.github.io/PocketLens/.
 
 ## Data and structures
 
-Method data are maintained in `src/data/atlas.json` and distributed in `public/data`. Preserve the evidence links, uncertainty labels, and distinction between methods and configurations when editing. Vina score, minimization, and docking protocols must remain distinguishable.
+The [PocketLens catalog in AIDD-Skills](https://github.com/qianrong0709/AIDD-Skills/blob/main/skills/pocketlens/references/atlas.json) supplies method and configuration records. To refresh a local checkout, pass that file to the offline converter. Use Python 3.10 or later.
+
+```sh
+catalog=../AIDD-Skills/skills/pocketlens/references/atlas.json
+python3 scripts/sync_catalog.py "$catalog"
+python3 scripts/sync_catalog.py "$catalog" --check
+npm test
+npm run build:pages
+```
+
+The converter preserves the site's evaluation guide sources and local reference IDs. It writes identical snapshots to `src/data/atlas.json` and `public/data/atlas.json`. The `catalogDigest` matches `catalog_digest` in AIDD-Skills. The check fails if either snapshot differs from the supplied catalog. Keep the three Vina modes separate and preserve unresolved fields when contributing.
 
 Experimental structure coordinates and provenance are under `public/structures`. The examples use RCSB entries [1HCK](https://www.rcsb.org/structure/1HCK) and [1HCL](https://www.rcsb.org/structure/1HCL). PDB coordinate usage follows the [wwPDB policy](https://www.wwpdb.org/about/usage-policies). The bundled 3Dmol.js library retains its license and provenance in `public/vendor`.
 

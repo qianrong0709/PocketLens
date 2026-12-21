@@ -1,7 +1,46 @@
-export const filterDefinitions=[['task','Task'],['representations','Pocket representation'],['inputs','Inference input'],['inputState','Input structure state'],['pocketTreatment','Pocket / flexibility treatment'],['framework','Generative framework'],['code','Code availability']];
-export function fieldValues(config,field,methods){if(field==='code')return [methods.find(m=>m.id===config.methodId)?.code??'Unknown'];const v=config[field]?.value;return Array.isArray(v)?v:[v??'Unknown'];}
-export function filterConfigurations(configs,methods,filters={},query=''){
- const q=query.trim().toLowerCase();return configs.filter(c=>{const m=methods.find(m=>m.id===c.methodId);const text=[m?.name,m?.title,m?.summary,c.label,c.notes,...filterDefinitions.flatMap(([f])=>fieldValues(c,f,methods))].join(' ').toLowerCase();return (!q||text.includes(q))&&filterDefinitions.every(([f])=>{const selected=Array.isArray(filters[f])?filters[f]:filters[f]?[filters[f]]:[];return selected.length===0||selected.some(v=>fieldValues(c,f,methods).includes(v));});});
+export const filterDefinitions = [
+  ['task','Task'], ['family','Review family'], ['reviewTable','Review table'],
+  ['inputScope','Input evidence'], ['representations','Pocket representation'],
+  ['inputs','Inference input'], ['inputState','Input structure state'],
+  ['pocketTreatment','Pocket / flexibility treatment'], ['framework','Generative framework'],
+  ['code','Code availability']
+];
+
+export function fieldValues(config, field, methods) {
+  if (field === 'inputScope') return [config.scopeLabel];
+  if (['code', 'family', 'reviewTable'].includes(field)) {
+    const method = methods.find(m => m.id === config.methodId);
+    if (field === 'reviewTable') return (method?.review?.tables ?? []).map(t => 'Table ' + t);
+    if (field === 'family') return [method?.familyLabel ?? 'Unknown'];
+    return [method?.code ?? 'Unknown'];
+  }
+  const v = config[field]?.value;
+  return Array.isArray(v) ? v : [v ?? 'Unknown'];
+}
+
+const folded = value => value.normalize('NFKC').trim().toLowerCase();
+export function filterConfigurations(configs, methods, filters = {}, query = '') {
+  const q = folded(query);
+  const index = new Map(methods.map(m => [m.id, m]));
+  // Exact matches take priority, e.g. BInD should not match every mention of binding.
+  const exact = q && methods.find(m => [m.id, m.name, ...(m.aliases ?? [])].some(s => folded(s) === q));
+  const configID = q && configs.find(c => folded(c.id) === q)?.id;
+  return configs.filter(c => {
+    const m = index.get(c.methodId);
+    if (exact && exact.id !== c.methodId) return false;
+    if (configID && configID !== c.id) return false;
+    if (q && !exact && !configID) {
+      const text = [c.id, m?.name, ...(m?.aliases ?? []), m?.title, m?.summary, c.label, c.notes,
+        c.atomCount?.value, ...c.evidence.map(e => e.statement),
+        ...filterDefinitions.flatMap(([f]) => fieldValues(c, f, methods))].join(' ');
+      if (!folded(text).includes(q)) return false;
+    }
+    return filterDefinitions.every(([field]) => {
+      const values = filters[field];
+      const selected = Array.isArray(values) ? values : values ? [values] : [];
+      return !selected.length || selected.some(v => fieldValues(c, field, methods).includes(v));
+    });
+  });
 }
 export function toggleSelection(selected,id,max=4){return selected.includes(id)?selected.filter(x=>x!==id):selected.length<max?[...selected,id]:selected;}
 export function normalizeSelection(ids,configs){return [...new Set(ids)].filter(id=>configs.some(c=>c.id===id)).slice(0,4);}

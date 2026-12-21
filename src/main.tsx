@@ -10,3 +10,4 @@ import "./theme-light.css"
 import './editorial-layout.css'
 
 import './molecular-viewer-layout.css'
+import "./evidence.css"
