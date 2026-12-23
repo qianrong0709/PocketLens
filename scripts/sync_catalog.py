@@ -31,6 +31,16 @@ def convert(data, prior):
     old_methods = {m["id"]: m for m in prior["methods"]}
     old_sources = {s["id"]: s for s in prior["sources"]}
     sources = {k: old_sources[k] for k in GUIDE_SOURCES}
+    # Keep source dates tied to the configuration review, including older batches.
+    inspected = {}
+    for row in data["records"]:
+        checked = row.get("audit", {}).get("checked", updated)
+        refs = [row.get("paper"), row.get("code")]
+        refs.extend(ref["source"] for ref in row["evidence"].values())
+        refs.extend(ref["source"] for ref in row["assertions"])
+        for url in refs:
+            if url:
+                inspected[url] = max(checked, inspected.get(url, ""))
     indexed = {s["url"]: s["id"] for s in sources.values()}
     methods = {}
     configs = []
@@ -40,7 +50,7 @@ def convert(data, prior):
             return indexed[url]
         if key in sources or not url.startswith("https://"):
             raise ValueError(f"Invalid or conflicting source {key}: {url}")
-        sources[key] = dict(id=key, title=title, url=url, kind=kind, version=version, checked=updated)
+        sources[key] = dict(id=key, title=title, url=url, kind=kind, version=version, checked=inspected.get(url, updated))
         if local:
             sources[key]["localReferenceIds"] = local
         indexed[url] = key

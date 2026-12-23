@@ -11,7 +11,9 @@ test('multi-select matches any selected input while preserving configuration int
 test('receptor conditions never cross configuration boundaries under multi-select',()=>{
  const result=filterConfigurations(configurations,methods,{inputs:['Reference ligand','Ligand atom count'],inputState:['Apo'],pocketTreatment:['Joint pocket adjustment']},'');
  assert.equal(result.length,2);assert(result.every(c=>c.methodId==='apo2mol'));
- assert.equal(filterConfigurations(configurations,methods,{inputs:['Reference ligand'],task:['De novo']},'VoxBind').length,0);
+ const fileInputs=filterConfigurations(configurations,methods,{inputs:['Reference ligand'],task:['De novo']},'VoxBind');
+ assert.deepEqual(fileInputs.map(c=>c.id),['voxbind-denovo']);
+ assert.match(fileInputs[0].audit.entry.detail,/chain_init=denovo/);
 });
 test('review map examples resolve to configurations with source trails',()=>{
  assert.equal(reviewThemes.length,3);

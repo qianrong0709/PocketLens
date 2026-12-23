@@ -12,8 +12,9 @@ test('method, configuration and source identifiers are unique and references res
 });
 test('combined filters match within one configuration, not across a method',()=>{
  assert.deepEqual(filterConfigurations(configurations,methods,{inputState:'Apo',inputs:'Holo protein'},'').map(c=>c.id),['apo2mol-pair']);
- assert.deepEqual(filterConfigurations(configurations,methods,{representations:'Voxel density',inputs:'Reference ligand'},'').map(c=>c.id),['voxbind-seed','ligan-prior']);
- assert.equal(filterConfigurations(configurations,methods,{task:'De novo',inputs:'Reference ligand'},'VoxBind').length,0);
+ assert.deepEqual(filterConfigurations(configurations,methods,{representations:'Voxel density',inputs:'Reference ligand'},'').map(c=>c.id),['voxbind-denovo','voxbind-seed','ligan-prior']);
+ assert.equal(filterConfigurations(configurations,methods,{task:'De novo',inputs:'Holo protein'},'Apo2Mol').length,1);
+ assert.equal(filterConfigurations(configurations,methods,{inputs:'Reference ligand'},'fraggen').length,1);
 });
 test('Unknown is an explicit searchable category and code is method-scoped',()=>{
  const list=filterConfigurations(configurations,methods,{code:'Unknown'},'');assert(list.length>=2);assert(list.every(c=>fieldValues(c,'code',methods)[0]==='Unknown'));
@@ -75,14 +76,14 @@ test('family, input scope and aliases select the intended workflows', () => {
   assert.equal(search('ED2Mol', {inputScope:'Entry point'}).length, 1);
 });
 
-test('four-part audit preserves links and separates missing files from unaudited methods', () => {
+test('four-part audit covers all configurations and separates weight evidence from code', () => {
   const get = f => filterConfigurations(configurations, methods, f);
   const audited = get({audit:'Reviewed'});
-  assert.equal(audited.length, 26);
-  assert.equal(get({audit:'Outside review'}).length, 48);
-  assert.equal(get({audit:'Reviewed',inputScope:'Entry point'}).length,19);
-  assert.equal(get({weights:'File listed'}).length,15);
-  assert.equal(get({weights:'Unverified'}).length,8);
+  assert.equal(audited.length, 74);
+  assert.equal(get({audit:'Outside review'}).length, 0);
+  assert.equal(get({audit:'Reviewed',inputScope:'Entry point'}).length,66);
+  assert.equal(get({weights:'File listed'}).length,56);
+  assert.equal(get({weights:'Unverified'}).length,14);
   assert.deepEqual(get({audit:'Outside review',weights:'Unverified'}),[]);
   for (const c of audited) {
     for(const f of ['entry','weights','split','protocol']){
@@ -96,9 +97,13 @@ test('four-part audit preserves links and separates missing files from unaudited
 test('entry, weights, split and protocol filters intersect on the same workflow', () => {
   const criteria = {entry:'Code inspected',weights:'File listed',split:'Code inspected',protocol:'Code inspected'};
   const ids = f => filterConfigurations(configurations, methods, f).map(c => c.methodId).sort();
-  assert.deepEqual(ids(criteria),['conditar','decompopt','ipdiff','irdiff','kgdiff']);
+  const matches = filterConfigurations(configurations, methods, criteria);
+  assert.equal(matches.length,36);
+  assert.deepEqual(matches.filter(c=>c.methodId==='autofragdiff').map(c=>c.id),['autofragdiff-pocket']);
+  assert.deepEqual(matches.filter(c=>c.methodId==='omtra').map(c=>c.id).sort(),['omtra-center','omtra-ref','omtra-residues']);
+  assert(!ids(criteria).includes('targetdiff'));
   assert.deepEqual(ids({split:'Unverified'}),['difffbdd']);
-  assert.equal(ids({protocol:'Paper reports'}).length,17);
+  assert.equal(ids({protocol:'Paper reports'}).length,25);
 });
 test('route-specific caveats and evidence search survive conversion', () => {
   const by = q => filterConfigurations(configurations, methods, {}, q);
@@ -110,4 +115,17 @@ test('route-specific caveats and evidence search survive conversion', () => {
   assert.equal(by('DiffFBDD')[0].audit.split.status,'unverified');
   assert.equal(methods.find(m=>m.id==='cbyg').code,'Supplement');
   assert.equal(methods.find(m=>m.id==='wang-ed').code,'By request');
+});
+
+test('review dates, implementation caveats and distinct weights survive synchronization', () => {
+  const byId = id => configurations.find(c=>c.id===id);
+  assert.equal(configurations.filter(c=>c.audit.checked==='2026-12-23').length,48);
+  assert.equal(configurations.filter(c=>c.audit.checked==='2026-12-21').length,26);
+  assert.equal(methods.find(m=>m.id==='sculptdrug').code,'Task unverified');
+  assert.equal(byId('pidiff-denovo').audit.weights.status,'unverified');
+  assert.equal(byId('targetdiff-pocket').audit.weights.status,'documented');
+  assert.match(byId('apo2mol-prepared').audit.protocol.detail,/commented out/);
+  assert(byId('bind-pocket').inputs.value.includes('Reference ligand'));
+  assert(byId('flowr-pocket').inputs.value.includes('Ligand heavy atom count'));
+  assert.match(byId('fraggen-geomgnn').audit.weights.detail,/cartesian_val_158/);
 });
