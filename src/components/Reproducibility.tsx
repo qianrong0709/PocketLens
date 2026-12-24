@@ -1,17 +1,18 @@
+import {evidenceGaps} from '../data/filter.mjs';
 import {atlas, configurations, type Audit, type Dimension, type Configuration, type EvidenceNote} from '../data/atlas';
 
 const dimensions = Object.keys(atlas.auditFields) as Dimension[];
 const reviewed = configurations.filter(c => c.audit);
 const listed = reviewed.filter(c => c.audit?.weights.status === 'file_listed');
 
-const codeAndFiles = listed.filter(c => c.audit?.entry.status === 'code_reviewed'
-  && c.audit.split.status === 'code_reviewed' && c.audit.protocol.status === 'code_reviewed');
+const codeAndFiles = reviewed.filter(c => c.audit && evidenceGaps(c.audit).length === 0);
 
 export function AuditLinks() {
   return <nav className="audit-links" aria-label="Find reproducibility evidence">
     <a href="#/methods?audit=Reviewed">{reviewed.length} reviewed configurations →</a>
     <a href="#/methods?weights=File+listed">{listed.length} with weight files or archives listed →</a>
     <a href="#/methods?entry=Code+inspected&weights=File+listed&split=Code+inspected&protocol=Code+inspected">{codeAndFiles.length} with code for entry, split and evaluation plus weight listings →</a>
+    <a href="#/methods?gap=Any+gap">{reviewed.length - codeAndFiles.length} with evidence gaps →</a>
     <a href="#/methods?audit=Reviewed&inputScope=Paper+conditions">Unresolved entry points →</a>
   </nav>;
 }
@@ -27,9 +28,12 @@ function Evidence({note}: {note: EvidenceNote}) {
 }
 
 export function AuditPanel({audit}: {audit: Audit}) {
+  const gaps = evidenceGaps(audit);
   return <section className="audit-panel" aria-label="Reproducibility review">
     <p className="eyebrow">REPRODUCIBILITY REVIEW · {audit.checked}</p>
-    <p>Evidence applies to this configuration. Weight evidence comes from file listings or documentation. No checkpoint was loaded.</p>
+    <p><strong>{gaps.length ? 'Missing direct evidence' : 'All four evidence criteria met'}</strong>
+      {gaps.length > 0 && ' · '+gaps.map(k => atlas.auditFields[k]).join(' · ')}</p>
+    <p>Split code may only select a partition. Evaluation code may cover individual metrics such as validity. No checkpoint was loaded or benchmark reproduced.</p>
     <div className="audit-grid">{dimensions.map(f =>
       <section key={f}>
         <h3>{atlas.auditFields[f]}</h3>

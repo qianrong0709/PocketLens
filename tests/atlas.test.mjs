@@ -34,7 +34,11 @@ test('served JSON equals the curated source and exact docking modes are never fa
  assert.deepEqual(JSON.parse(readFileSync(new URL('../public/data/atlas.json',import.meta.url))),data);
  for (const c of configurations) {
    if (c.dockingProtocol.status === 'unknown') continue;
-   assert.equal(c.audit?.protocol.status, c.dockingProtocol.status);
+   if (['epmolgen-electrostatics','graphbp-atom'].includes(c.id)) {
+     assert.equal(c.audit.protocol.status,'code_reviewed');
+     assert.equal(c.dockingProtocol.status,'reported');
+     assert.equal(c.dockingProtocol.sourceId,methods.find(m=>m.id===c.methodId).sourceId);
+   } else assert.equal(c.audit?.protocol.status, c.dockingProtocol.status);
    const url = sources.find(s => s.id === c.dockingProtocol.sourceId)?.url;
    assert(c.audit.protocol.sources.some(ref => ref.source === url));
  }
@@ -98,12 +102,12 @@ test('entry, weights, split and protocol filters intersect on the same workflow'
   const criteria = {entry:'Code inspected',weights:'File listed',split:'Code inspected',protocol:'Code inspected'};
   const ids = f => filterConfigurations(configurations, methods, f).map(c => c.methodId).sort();
   const matches = filterConfigurations(configurations, methods, criteria);
-  assert.equal(matches.length,36);
+  assert.equal(matches.length,45);
   assert.deepEqual(matches.filter(c=>c.methodId==='autofragdiff').map(c=>c.id),['autofragdiff-pocket']);
   assert.deepEqual(matches.filter(c=>c.methodId==='omtra').map(c=>c.id).sort(),['omtra-center','omtra-ref','omtra-residues']);
   assert(!ids(criteria).includes('targetdiff'));
   assert.deepEqual(ids({split:'Unverified'}),['difffbdd']);
-  assert.equal(ids({protocol:'Paper reports'}).length,25);
+  assert.equal(ids({protocol:'Paper reports'}).length,14);
 });
 test('route-specific caveats and evidence search survive conversion', () => {
   const by = q => filterConfigurations(configurations, methods, {}, q);
@@ -119,8 +123,8 @@ test('route-specific caveats and evidence search survive conversion', () => {
 
 test('review dates, implementation caveats and distinct weights survive synchronization', () => {
   const byId = id => configurations.find(c=>c.id===id);
-  assert.equal(configurations.filter(c=>c.audit.checked==='2026-12-23').length,48);
-  assert.equal(configurations.filter(c=>c.audit.checked==='2026-12-21').length,26);
+  assert.equal(configurations.filter(c=>c.audit.checked==='2026-12-23').length,31);
+  assert.equal(configurations.filter(c=>c.audit.checked==='2026-12-21').length,5);
   assert.equal(methods.find(m=>m.id==='sculptdrug').code,'Task unverified');
   assert.equal(byId('pidiff-denovo').audit.weights.status,'unverified');
   assert.equal(byId('targetdiff-pocket').audit.weights.status,'documented');
@@ -128,4 +132,20 @@ test('review dates, implementation caveats and distinct weights survive synchron
   assert(byId('bind-pocket').inputs.value.includes('Reference ligand'));
   assert(byId('flowr-pocket').inputs.value.includes('Ligand heavy atom count'));
   assert.match(byId('fraggen-geomgnn').audit.weights.detail,/cartesian_val_158/);
+});
+
+test('evidence gaps are per configuration and complementary to direct evidence', () => {
+  const select = gap => filterConfigurations(configurations, methods, {gap});
+  const gaps = select('Any gap');
+  assert.equal(gaps.length,29);
+  assert.equal(select('All four criteria met').length,45);
+  assert.equal(configurations.filter(c=>c.audit.checked==='2026-12-24').length,38);
+  for(const [field,count] of Object.entries({entry:8,weights:18,split:14,protocol:17})){
+    const subset = select(data.auditFields[field]);
+    assert.equal(subset.length,count);
+    assert(subset.every(c => gaps.includes(c) && c.audit[field].status !== (field==='weights'?'file_listed':'code_reviewed')));
+  }
+  assert(!gaps.some(c=>c.id==='neat-pocket-atom'));
+  assert(select('Model weights').some(c=>c.id==='d3fg-groups'));
+  assert(!select('Evaluation protocol').some(c=>c.id==='d3fg-groups'));
 });

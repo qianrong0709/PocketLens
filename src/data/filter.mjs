@@ -1,6 +1,6 @@
 export const filterDefinitions = [
   ['task','Task'], ['family','Review family'], ['reviewTable','Review table'],
-  ['audit','Reproducibility review'], ['entry','Entry point evidence'], ['weights','Weight evidence'],
+  ['audit','Reproducibility review'], ['gap','Missing direct evidence'], ['entry','Entry point evidence'], ['weights','Weight evidence'],
   ['split','Split evidence'], ['protocol','Protocol evidence'],
   ['inputScope','Input evidence'], ['representations','Pocket representation'],
   ['inputs','Inference input'], ['inputState','Input structure state'],
@@ -8,7 +8,19 @@ export const filterDefinitions = [
   ['code','Code availability']
 ];
 
+const gapLabels = {entry:'Inference entry',weights:'Model weights',split:'Dataset split',protocol:'Evaluation protocol'};
+
+export function evidenceGaps(audit) {
+  return Object.keys(gapLabels).filter(key =>
+    audit[key].status !== (key === 'weights' ? 'file_listed' : 'code_reviewed'));
+}
+
 export function fieldValues(config, field, methods) {
+  if (field === 'gap') {
+    if (!config.audit) return ['Outside review'];
+    const gaps = evidenceGaps(config.audit);
+    return gaps.length ? ['Any gap', ...gaps.map(key => gapLabels[key])] : ['All four criteria met'];
+  }
   if (field === 'audit') return [config.audit ? 'Reviewed' : 'Outside review'];
   if (['entry','weights','split','protocol'].includes(field)) {
     return [config.auditLabels?.[field] ?? 'Outside review'];

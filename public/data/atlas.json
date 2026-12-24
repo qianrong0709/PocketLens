@@ -14,18 +14,18 @@
     "unverified": "Unverified",
     "on_request": "By request"
   },
-  "auditDate": "2026-12-23",
+  "auditDate": "2026-12-24",
   "siteName": "PocketLens",
   "schemaVersion": "2.2",
-  "version": "2026.12.23",
-  "siteUpdatedAt": "2026-12-23",
-  "curationDate": "2026-12-23",
+  "version": "2026.12.24",
+  "siteUpdatedAt": "2026-12-24",
+  "curationDate": "2026-12-24",
   "literatureCutoff": "2026-10-04",
   "cutoffNote": "The seed cutoff applies to the original 19 configurations. Later additions are selected coverage, not a systematic search.",
   "reviewTitle": "Pocket-based 3D molecular generation: binding-environment representations and pocket adaptability",
   "review": "https://doi.org/10.1039/D6DD00558F",
   "reviewStatus": "Published in Digital Discovery · Tables 1 and 4 mapped",
-  "catalogDigest": "e05bc0f664837dab03015712f8372e54cad36743b90a8be534478aa56a60850a",
+  "catalogDigest": "6c8df5058439320eef32f7e933fa6251ba72f8f99ba16b62810db8094f0cded0",
   "families": {
     "geometry": "Geometry-centered",
     "semantic": "Semantic augmentation",
@@ -2297,7 +2297,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "gen_from_pdb.py reads the surface mesh and fragment database. The dihedral route takes the prediction type from the checkpoint. The SDF filename also labels the output directory.",
@@ -2354,8 +2354,12 @@
         },
         "protocol": {
           "status": "reported",
-          "detail": "The paper compares Vina scores, QED and synthetic accessibility. The exact docking mode for this variant was not isolated from the table label.",
+          "detail": "The paper compares Vina scores, QED and synthetic accessibility. The exact docking mode for this variant was not isolated from the table label. The shared sampler discards very small, duplicate and disconnected outputs before saving. These output filters alone cannot establish the variant-specific scoring protocol.",
           "sources": [
+            {
+              "source": "https://github.com/OdinZhang/FragGen/blob/9feb4bd83a466f9bbe4f785f54b67832d88f3ce0/gen_from_pdb.py#L149-L163",
+              "locator": "gen_from_pdb.py#L149-L163"
+            },
             {
               "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/",
               "locator": "Results · molecular properties and geometry variants"
@@ -2465,7 +2469,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "gen_from_pdb.py reads the surface mesh and fragment database. The cartesian (GeomGNN) route takes the prediction type from the checkpoint. The SDF filename also labels the output directory.",
@@ -2522,8 +2526,12 @@
         },
         "protocol": {
           "status": "reported",
-          "detail": "The paper compares Vina scores, QED and synthetic accessibility. The exact docking mode for this variant was not isolated from the table label.",
+          "detail": "The paper compares Vina scores, QED and synthetic accessibility. The exact docking mode for this variant was not isolated from the table label. The shared sampler discards very small, duplicate and disconnected outputs before saving. These output filters alone cannot establish the variant-specific scoring protocol.",
           "sources": [
+            {
+              "source": "https://github.com/OdinZhang/FragGen/blob/9feb4bd83a466f9bbe4f785f54b67832d88f3ce0/gen_from_pdb.py#L149-L163",
+              "locator": "gen_from_pdb.py#L149-L163"
+            },
             {
               "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/",
               "locator": "Results · molecular properties and geometry variants"
@@ -2633,7 +2641,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "gen_from_pdb.py reads the surface mesh and fragment database. The geomopt route takes the prediction type from the checkpoint. The geometry optimizer additionally builds a pocket from the receptor and reference SDF.",
@@ -2690,8 +2698,12 @@
         },
         "protocol": {
           "status": "reported",
-          "detail": "The paper compares Vina scores, QED and synthetic accessibility. The exact docking mode for this variant was not isolated from the table label.",
+          "detail": "The paper compares Vina scores, QED and synthetic accessibility. The exact docking mode for this variant was not isolated from the table label. The shared sampler discards very small, duplicate and disconnected outputs before saving. These output filters alone cannot establish the variant-specific scoring protocol.",
           "sources": [
+            {
+              "source": "https://github.com/OdinZhang/FragGen/blob/9feb4bd83a466f9bbe4f785f54b67832d88f3ce0/gen_from_pdb.py#L149-L163",
+              "locator": "gen_from_pdb.py#L149-L163"
+            },
             {
               "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/",
               "locator": "Results · molecular properties and geometry variants"
@@ -2971,7 +2983,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "sample_frag.py accepts a pocket, ligand file and keep_index for the seed. The sampler receives a fragment mask and an atom count.",
@@ -3006,8 +3018,12 @@
         },
         "split": {
           "status": "partial",
-          "detail": "The training split is documented. The fragment example uses 2VUK. Its correspondence to the lead optimization study and split membership remain unresolved.",
+          "detail": "The fragment README names 2VUK while the parser defaults to 4yhj. The training split is documented. Neither example establishes the lead study test cohort.",
           "sources": [
+            {
+              "source": "https://github.com/Layne-Huang/PMDM/blob/726a38477d0f3866977699d842202f0f1b01d9cd/sample_frag.py#L100-L108",
+              "locator": "sample_frag.py#L100-L108"
+            },
             {
               "source": "https://github.com/Layne-Huang/PMDM/blob/726a38477d0f3866977699d842202f0f1b01d9cd/README.md#L110-L135",
               "locator": "README.md#L110-L135"
@@ -3023,9 +3039,17 @@
           ]
         },
         "protocol": {
-          "status": "reported",
-          "detail": "The paper describes target-specific lead optimization and experimental follow-up including CDK2. These endpoints are separate from the de novo docking benchmark.",
+          "status": "code_reviewed",
+          "detail": "The fragment route computes SA and QED per reconstructed molecule. It logs mean SA. Its mean QED and Vina logging lines are commented out. The paper’s CDK2 follow-up and the de novo docking benchmark are separate from this code path.",
           "sources": [
+            {
+              "source": "https://github.com/Layne-Huang/PMDM/blob/726a38477d0f3866977699d842202f0f1b01d9cd/sample_frag.py#L325-L333",
+              "locator": "sample_frag.py#L325-L333"
+            },
+            {
+              "source": "https://github.com/Layne-Huang/PMDM/blob/726a38477d0f3866977699d842202f0f1b01d9cd/sample_frag.py#L360-L369",
+              "locator": "sample_frag.py#L360-L369"
+            },
             {
               "source": "https://www.nature.com/articles/s41467-024-46569-1",
               "locator": "Lead optimization experiments · CDK2"
@@ -3037,7 +3061,7 @@
         "entry": "Code inspected",
         "weights": "File listed",
         "split": "Partial evidence",
-        "protocol": "Paper reports"
+        "protocol": "Code inspected"
       },
       "task": {
         "value": "Lead optimization",
@@ -3137,7 +3161,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "generate_ligands_multi.py reads processed files keyed by an SDF name, including the receptor and residue list. Classifier guidance and importance sampling are off by default.",
@@ -3158,8 +3182,12 @@
         },
         "weights": {
           "status": "unverified",
-          "detail": "The checkpoint section remains a placeholder. The CLI contains a machine-local model path.",
+          "detail": "The checkpoint section remains a placeholder. The CLI contains a machine-local model path. The linked checkpoint request provides no official file listing.",
           "sources": [
+            {
+              "source": "https://github.com/jule-c/PILOT/issues/5",
+              "locator": "Issue 5 · user report"
+            },
             {
               "source": "https://github.com/jule-c/PILOT/blob/0919b13fee42b550632c0e6a50f25cb570026c8a/README.md#L84-L88",
               "locator": "README.md#L84-L88"
@@ -3304,7 +3332,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "generate_ligands_multi.py reads processed files keyed by an SDF name, including the receptor and residue list. Property guidance and importance sampling have separate switches and model dependencies.",
@@ -3325,8 +3353,12 @@
         },
         "weights": {
           "status": "unverified",
-          "detail": "The checkpoint section remains a placeholder. No matched generator and guidance predictor bundle was established.",
+          "detail": "The checkpoint section remains a placeholder. No matched generator and guidance predictor bundle was established. The linked checkpoint request provides no official file listing.",
           "sources": [
+            {
+              "source": "https://github.com/jule-c/PILOT/issues/4",
+              "locator": "Issue 4 · user report"
+            },
             {
               "source": "https://github.com/jule-c/PILOT/blob/0919b13fee42b550632c0e6a50f25cb570026c8a/README.md#L84-L88",
               "locator": "README.md#L84-L88"
@@ -3473,7 +3505,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "main_generate.py requires a pocket PDB. The example uses a pre-extracted surface-marked pocket. Ligand-based extraction is upstream.",
@@ -3515,9 +3547,21 @@
           ]
         },
         "split": {
-          "status": "partial",
-          "detail": "ZINC pretraining and CrossDocked2020 fine-tuning are documented. The Zenodo listing contains a training LMDB. The exact held-out membership for this checkpoint is unresolved.",
+          "status": "code_reviewed",
+          "detail": "The fine-tuning script opens crossdocked_pocket10.lmdb. The loader shuffles indices with seed 0, reserves 100 for validation and trains on the remainder. Pretraining uses a separate validation size. Test-set identity and LMDB order were not established.",
           "sources": [
+            {
+              "source": "https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/finetuning.py#L29-L31",
+              "locator": "finetuning.py#L29-L31"
+            },
+            {
+              "source": "https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/pocket_flow/utils/load_dataset.py#L86-L95",
+              "locator": "pocket_flow/utils/load_dataset.py#L86-L95"
+            },
+            {
+              "source": "https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/pretraining.py#L59-L63",
+              "locator": "pretraining.py#L59-L63"
+            },
             {
               "source": "https://zenodo.org/records/10142813",
               "locator": "Training data files"
@@ -3533,9 +3577,17 @@
           ]
         },
         "protocol": {
-          "status": "partial",
-          "detail": "The example specifies a sampling budget. The paper describes compound testing and structural validation for HAT1 and YTHDC1. A matched benchmark docking procedure was not established.",
+          "status": "code_reviewed",
+          "detail": "The generator reports validity as saved SMILES count divided by num_gen and uniqueness as distinct SMILES divided by saved count. The loop assigns mol only for truthy results and lacks a zero-count guard for uniqueness. Treat failed attempts carefully. This covers chemical metrics only. Docking and experimental endpoints remain separate.",
           "sources": [
+            {
+              "source": "https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/pocket_flow/generate.py#L348-L384",
+              "locator": "pocket_flow/generate.py#L348-L384"
+            },
+            {
+              "source": "https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/main_generate.py#L89-L94",
+              "locator": "main_generate.py#L89-L94"
+            },
             {
               "source": "https://www.nature.com/articles/s42256-024-00808-8",
               "locator": "Abstract · target-specific validation"
@@ -3550,8 +3602,8 @@
       "auditLabels": {
         "entry": "Code inspected",
         "weights": "File listed",
-        "split": "Partial evidence",
-        "protocol": "Partial evidence"
+        "split": "Code inspected",
+        "protocol": "Code inspected"
       },
       "task": {
         "value": "De novo",
@@ -3602,10 +3654,10 @@
         "locator": "Fig. 1; architecture; experimental applications"
       },
       "dataset": {
-        "value": "Unknown",
-        "status": "unknown",
-        "sourceId": "pocketflow-f91ee122c3ef",
-        "locator": "Training data files"
+        "value": "CrossDocked pocket10 · 100 validation examples after seeded shuffle",
+        "status": "code_reviewed",
+        "sourceId": "pocketflow-ad8a12acff28",
+        "locator": "finetuning.py#L29-L31"
       },
       "dockingProtocol": {
         "value": "Unknown",
@@ -3819,7 +3871,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "sample_from_file.py passes the PDB and ligand SDF through preprocessing. The default chain_init=denovo does not initialize the chain with ligand density. The reference file is still read.",
@@ -3844,8 +3896,12 @@
         },
         "weights": {
           "status": "unverified",
-          "detail": "The example refers to exps/exp_sig0.9, a local training output. A downloadable checkpoint for the example was not verified.",
+          "detail": "In issue 1 a maintainer said release authorization had not been granted at the time. No later official checkpoint listing was confirmed in this review.",
           "sources": [
+            {
+              "source": "https://github.com/Genentech/Voxbind/issues/1#issuecomment-2271131433",
+              "locator": "VoxBind issue 1 · maintainer response"
+            },
             {
               "source": "https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/README.md#L40-L58",
               "locator": "README.md#L40-L58"
@@ -3876,8 +3932,12 @@
         },
         "protocol": {
           "status": "reported",
-          "detail": "The CrossDocked test table separates the generated pose, local minimization and redocking. The 8UWP file example is outside that table.",
+          "detail": "The CrossDocked test table separates the generated pose, local minimization and redocking. The 8UWP file example is outside that table. The file wrapper counts distinct SMILES after conversion. This is an output stopping rule. It does not implement benchmark scoring.",
           "sources": [
+            {
+              "source": "https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/voxbind/utils/sampling_utils.py#L294-L324",
+              "locator": "voxbind/utils/sampling_utils.py#L294-L324"
+            },
             {
               "source": "https://proceedings.mlr.press/v235/pinheiro24a.html",
               "locator": "Table 1 and Vina metric definitions"
@@ -3991,7 +4051,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "sample_from_file.py passes the PDB and ligand SDF through preprocessing. The 6AU3 example sets chain_init=ligand and warmup=0.",
@@ -4016,8 +4076,12 @@
         },
         "weights": {
           "status": "unverified",
-          "detail": "The example refers to exps/exp_sig0.9, a local training output. A downloadable checkpoint for the example was not verified.",
+          "detail": "In issue 1 a maintainer said release authorization had not been granted at the time. No later official checkpoint listing was confirmed in this review.",
           "sources": [
+            {
+              "source": "https://github.com/Genentech/Voxbind/issues/1#issuecomment-2271131433",
+              "locator": "VoxBind issue 1 · maintainer response"
+            },
             {
               "source": "https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/README.md#L40-L58",
               "locator": "README.md#L40-L58"
@@ -4048,8 +4112,12 @@
         },
         "protocol": {
           "status": "partial",
-          "detail": "The 6AU3 ligand-initialized example specifies 100 steps and no warm-up. No separate benchmark scoring protocol was established for this example.",
+          "detail": "The 6AU3 ligand-initialized example specifies 100 steps and no warm-up. No separate benchmark scoring protocol was established for this example. The file wrapper counts distinct SMILES after conversion. This is an output stopping rule. It does not implement benchmark scoring.",
           "sources": [
+            {
+              "source": "https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/voxbind/utils/sampling_utils.py#L294-L324",
+              "locator": "voxbind/utils/sampling_utils.py#L294-L324"
+            },
             {
               "source": "https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/README.md#L74-L85",
               "locator": "README.md#L74-L85"
@@ -4159,7 +4227,7 @@
       ],
       "inputScope": "paper",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "unverified",
           "detail": "The authors describe the implementation as being reorganized. The inspected tree exposes results and a log. A runnable sampler was not present.",
@@ -4310,7 +4378,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "sample_diffusion.py reads the dataset configuration from the checkpoint and selects the test record by data_id. The YAML requests the atom-count prior.",
@@ -4327,8 +4395,12 @@
         },
         "weights": {
           "status": "unverified",
-          "detail": "The sample YAML points to a local logs directory. PIDiff_vina_docked.pt is a sampling result. No released generator checkpoint was confirmed.",
+          "detail": "The sample YAML points to a local logs directory. PIDiff_vina_docked.pt is a sampling result. No released generator checkpoint was confirmed. The linked checkpoint request provides no official file listing.",
           "sources": [
+            {
+              "source": "https://github.com/hello-maker/PIDiff/issues/3",
+              "locator": "Issue 3 · user report"
+            },
             {
               "source": "https://github.com/hello-maker/PIDiff/blob/1dee52dc4c999abb175d41c0ceda8c29f62908d7/configs/sampling.yml#L1-L3",
               "locator": "configs/sampling.yml#L1-L3"
@@ -4477,7 +4549,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "yuel_design.py reads a pocket PDB, accepts an optional ligand_size and passes the pocket structure to the design routine. This wrapper alone does not resolve the movable-atom mask.",
@@ -4529,9 +4601,17 @@
           ]
         },
         "protocol": {
-          "status": "reported",
-          "detail": "The study reports pocket structural similarity and compares AutoDock Vina and MedusaDock scores for the CDK2 example. The exact Vina search mode is unresolved.",
+          "status": "code_reviewed",
+          "detail": "The wrapper checks connectivity, ring sizes and kekulization. Its batch summary counts valid outputs per request after up to ten outer attempts, so it cannot measure single-attempt validity. The paper’s pocket similarity, Vina and MedusaDock comparisons were not verified in this wrapper.",
           "sources": [
+            {
+              "source": "https://github.com/hust220/yuel_design/blob/f2893c29b15989e55366887abec5f9ab1d78b4ad/yuel_design.py#L157-L181",
+              "locator": "yuel_design.py#L157-L181"
+            },
+            {
+              "source": "https://github.com/hust220/yuel_design/blob/f2893c29b15989e55366887abec5f9ab1d78b4ad/yuel_design.py#L355-L388",
+              "locator": "yuel_design.py#L355-L388"
+            },
             {
               "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/",
               "locator": "Results · Fig. 4"
@@ -4543,7 +4623,7 @@
         "entry": "Code inspected",
         "weights": "File listed",
         "split": "Code inspected",
-        "protocol": "Paper reports"
+        "protocol": "Code inspected"
       },
       "task": {
         "value": "De novo",
@@ -4996,7 +5076,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "sample_for_pocket.py takes the supplied pocket PDB as protein atoms and loads the configured model. The sample YAML chooses the atom-count prior.",
@@ -5017,8 +5097,16 @@
         },
         "weights": {
           "status": "documented",
-          "detail": "The author links a Drive folder and the YAML expects pretrained_diffusion.pt. The remote file listing could not be confirmed.",
+          "detail": "The original sample configuration expects pretrained_diffusion.pt. The authors’ folder inventory remains unconfirmed. CBGBench lists a separate pretrained.pt under denovo/targetdiff. Its compatibility with the original pocket wrapper is unknown.",
           "sources": [
+            {
+              "source": "https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/README.MD#L241-L262",
+              "locator": "CBGBench README.MD#L241-L262"
+            },
+            {
+              "source": "https://drive.google.com/drive/folders/1M2BX3RXVcnqUQTmyFJSKYDivv6IssIAH",
+              "locator": "CBGBench · denovo/targetdiff/pretrained.pt (separate implementation)"
+            },
             {
               "source": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/README.md#L86-L92",
               "locator": "README.md#L86-L92"
@@ -6046,7 +6134,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "The pocket branch requires a probe PDB. Without the optional original ligand, minimum and maximum atom counts and a rotatable-bond setting are required. The example supplies a ligand.",
@@ -6089,8 +6177,16 @@
         },
         "split": {
           "status": "partial",
-          "detail": "The paper describes a filtered PubChem subset for topology and 15,000 Enamine fragments for assignment. Exact partition membership by generation mode was not confirmed.",
+          "detail": "The paper describes a filtered PubChem subset for topology and 15,000 Enamine fragments for assignment. Exact partition membership by generation mode was not confirmed. The DGT loader shuffles a single collection of batch files. This establishes data ingestion only. A mode-specific partition for topology and assignment is still needed.",
           "sources": [
+            {
+              "source": "https://github.com/aeghnnsw/TopMT/blob/864bc43b86ac3d8ba5aa95c5ce7990bb62f49b78/scripts/train_DGT.py#L54-L57",
+              "locator": "scripts/train_DGT.py#L54-L57"
+            },
+            {
+              "source": "https://github.com/aeghnnsw/TopMT/blob/864bc43b86ac3d8ba5aa95c5ce7990bb62f49b78/src/pbdd/data_processing/dataset.py#L45-L51",
+              "locator": "src/pbdd/data_processing/dataset.py#L45-L51"
+            },
             {
               "source": "https://doi.org/10.1039/D4SC05211K",
               "locator": "Methods · Dataset"
@@ -6224,7 +6320,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "sample_tops.py selects the original ligand as the shape in scaffold_hopping mode. Receptor-based scoring is downstream.",
@@ -6263,8 +6359,16 @@
         },
         "split": {
           "status": "partial",
-          "detail": "The paper describes a filtered PubChem subset for topology and 15,000 Enamine fragments for assignment. Exact partition membership by generation mode was not confirmed.",
+          "detail": "The paper describes a filtered PubChem subset for topology and 15,000 Enamine fragments for assignment. Exact partition membership by generation mode was not confirmed. The DGT loader shuffles a single collection of batch files. This establishes data ingestion only. A mode-specific partition for topology and assignment is still needed.",
           "sources": [
+            {
+              "source": "https://github.com/aeghnnsw/TopMT/blob/864bc43b86ac3d8ba5aa95c5ce7990bb62f49b78/scripts/train_DGT.py#L54-L57",
+              "locator": "scripts/train_DGT.py#L54-L57"
+            },
+            {
+              "source": "https://github.com/aeghnnsw/TopMT/blob/864bc43b86ac3d8ba5aa95c5ce7990bb62f49b78/src/pbdd/data_processing/dataset.py#L45-L51",
+              "locator": "src/pbdd/data_processing/dataset.py#L45-L51"
+            },
             {
               "source": "https://doi.org/10.1039/D4SC05211K",
               "locator": "Methods · Dataset"
@@ -6898,7 +7002,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "test_npz.py reads the processed test.npz and a checkpoint. hbond_double.py prepares interaction features before sampling. The single-complex script is a separate route.",
@@ -6938,9 +7042,13 @@
           ]
         },
         "protocol": {
-          "status": "reported",
-          "detail": "The main benchmark generates 100 ligands for each of 100 proteins. Hydrogen-bond reconstruction uses raw poses from 93 pockets with reference bonds. Its ratio can exceed one.",
+          "status": "code_reviewed",
+          "detail": "The test loop reports validity using non-null processed molecules divided by all attempted batch slots, before truncating the saved outputs. The paper evaluates hydrogen-bond reconstruction on 93 pockets with reference bonds. The raw-pose ratio may exceed one. The interaction metric and docking setup remain unverified in this route.",
           "sources": [
+            {
+              "source": "https://github.com/sekijima-lab/DiffInt/blob/da22371699320eb60b3ce53fe2a73b6cabbe31d3/test_npz.py#L136-L172",
+              "locator": "test_npz.py#L136-L172"
+            },
             {
               "source": "https://doi.org/10.1021/acs.jcim.4c01385",
               "locator": "Results, Table 1 and hydrogen-bond reconstruction"
@@ -6956,7 +7064,7 @@
         "entry": "Code inspected",
         "weights": "File listed",
         "split": "Code inspected",
-        "protocol": "Paper reports"
+        "protocol": "Code inspected"
       },
       "task": {
         "value": "Interaction-guided generation",
@@ -7230,7 +7338,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "run.sh launches inference/inference_avoid_clash.py with datasets/dude_files. Supply the unzipped DUD-E pockets, contact predictor and token generator.",
@@ -7264,9 +7372,21 @@
           ]
         },
         "split": {
-          "status": "reported",
-          "detail": "PDBbind 2020 fine-tuning excludes proteins above 30% similarity to DUD-E targets by MMseqs2. The retained set covers 9,024 PDB IDs. DUD-E is the evaluation set.",
+          "status": "code_reviewed",
+          "detail": "The example passes datasets/dude_files to the inference loop. That manifest lists 101 distinct paths. The paper reports retaining 9,024 PDB IDs after the MMseqs2 similarity filter against DUD-E. The fine-tuning exclusion list has not been reconstructed.",
           "sources": [
+            {
+              "source": "https://github.com/stonewiseAIDrugDesign/Lingo3DMol/blob/15de885feaa9cffc26cdf4ce113726ecdacbe06f/run.sh#L1-L4",
+              "locator": "run.sh#L1-L4"
+            },
+            {
+              "source": "https://github.com/stonewiseAIDrugDesign/Lingo3DMol/blob/15de885feaa9cffc26cdf4ce113726ecdacbe06f/datasets/dude_files#L1-L101",
+              "locator": "datasets/dude_files#L1-L101"
+            },
+            {
+              "source": "https://github.com/stonewiseAIDrugDesign/Lingo3DMol/blob/15de885feaa9cffc26cdf4ce113726ecdacbe06f/inference/inference_avoid_clash.py#L320-L342",
+              "locator": "inference/inference_avoid_clash.py#L320-L342"
+            },
             {
               "source": "https://doi.org/10.1038/s42256-023-00775-6",
               "locator": "Datasets and baselines"
@@ -7291,7 +7411,7 @@
       "auditLabels": {
         "entry": "Code inspected",
         "weights": "File listed",
-        "split": "Paper reports",
+        "split": "Code inspected",
         "protocol": "Paper reports"
       },
       "task": {
@@ -7346,10 +7466,10 @@
         "locator": "Abstract"
       },
       "dataset": {
-        "value": "PDBbind 2020 filtered against DUD-E · DUD-E evaluation",
-        "status": "reported",
-        "sourceId": "lingo3dmol-paper",
-        "locator": "Datasets and baselines"
+        "value": "DUD-E · 101 distinct pocket paths in the evaluation manifest",
+        "status": "code_reviewed",
+        "sourceId": "lingo3dmol-57727894085c",
+        "locator": "run.sh#L1-L4"
       },
       "dockingProtocol": {
         "value": "Glide SP · in-place / min-in-place / redocking",
@@ -7556,7 +7676,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "sample_main.py passes a receptor pocket and topology dictionary to Protein. Explicit assignments after parsing replace the CLI pocket, topology and checkpoint paths.",
@@ -7582,9 +7702,17 @@
           ]
         },
         "split": {
-          "status": "reported",
-          "detail": "Of 157,960 filtered CrossDocked2020 complexes, 100 were randomly reserved for validation. The ten supplied example targets are a separate evaluation set.",
+          "status": "code_reviewed",
+          "detail": "The fine-tuning script requests 100 validation examples. The loader shuffles indices with seed 0 and assigns the first 100 to validation. The paper reports 157,960 filtered CrossDocked2020 complexes. Recovering exact IDs would also require the original LMDB ordering. The ten test cases are separate.",
           "sources": [
+            {
+              "source": "https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/finetuning.py#L33-L35",
+              "locator": "finetuning.py#L33-L35"
+            },
+            {
+              "source": "https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/EPMolGen/tools/dataloader.py#L89-L97",
+              "locator": "EPMolGen/tools/dataloader.py#L89-L97"
+            },
             {
               "source": "https://doi.org/10.1038/s41467-025-65542-0",
               "locator": "Model training · Supplementary Table S11"
@@ -7596,9 +7724,17 @@
           ]
         },
         "protocol": {
-          "status": "reported",
-          "detail": "Table 1 averages ChemScore results for generated molecules across ten targets. The case-specific Glide analysis has a different scope.",
+          "status": "code_reviewed",
+          "detail": "The generator reports validity as saved SMILES count divided by molecule_number and uniqueness as distinct SMILES divided by saved count. The loop assigns mol only for truthy results and lacks a zero-count guard for uniqueness. Treat failed attempts carefully. ChemScore on the ten targets and the separate Glide case are paper-level evidence.",
           "sources": [
+            {
+              "source": "https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/EPMolGen/sample.py#L421-L459",
+              "locator": "EPMolGen/sample.py#L421-L459"
+            },
+            {
+              "source": "https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/sample_main.py#L93-L96",
+              "locator": "sample_main.py#L93-L96"
+            },
             {
               "source": "https://doi.org/10.1038/s41467-025-65542-0",
               "locator": "Table 1 and Supplementary Table S8"
@@ -7609,8 +7745,8 @@
       "auditLabels": {
         "entry": "Code inspected",
         "weights": "File listed",
-        "split": "Paper reports",
-        "protocol": "Paper reports"
+        "split": "Code inspected",
+        "protocol": "Code inspected"
       },
       "task": {
         "value": "De novo",
@@ -7664,10 +7800,10 @@
         "locator": "Abstract"
       },
       "dataset": {
-        "value": "CrossDocked2020 · 157,960 filtered, 100 validation",
-        "status": "reported",
-        "sourceId": "epmolgen-paper",
-        "locator": "Model training · Supplementary Table S11"
+        "value": "Fine-tuning LMDB · 100 validation examples after seeded shuffle",
+        "status": "code_reviewed",
+        "sourceId": "epmolgen-d9b2575bfd14",
+        "locator": "finetuning.py#L33-L35"
       },
       "dockingProtocol": {
         "value": "ChemScore · ten-target comparison",
@@ -7715,7 +7851,7 @@
       ],
       "inputScope": "paper",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "on_request",
           "detail": "The paper offers partial code on reasonable request and describes an academic web service. No local inference script was verified.",
@@ -7854,7 +7990,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "Generate.py reads configs/denovo.yml with receptor coordinates, a pocket center and the supplied fragment libraries. The reference core is empty here. The hit-optimization example uses a different configuration.",
@@ -7911,8 +8047,16 @@
         },
         "protocol": {
           "status": "reported",
-          "detail": "In the de novo comparison the authors request 1,000 outputs per baseline, minimize with SMINA and retain successful generations. Binding efficiency divides minimized affinity by heavy-atom count. PoseBusters pass and failure rates have different directions.",
+          "detail": "In the de novo comparison the authors request 1,000 outputs per baseline, minimize with SMINA and retain successful generations. Binding efficiency divides minimized affinity by heavy-atom count. PoseBusters pass and failure rates have different directions. The generation code uses density fit and interaction scores internally. Those calculations cannot establish the reported SMINA procedure.",
           "sources": [
+            {
+              "source": "https://github.com/pineappleK/ED2Mol/blob/3205639a1bf0d8d126f67e7f2a88e48387f5e32a/Generate.py#L122-L132",
+              "locator": "Generate.py#L122-L132"
+            },
+            {
+              "source": "https://github.com/pineappleK/ED2Mol/blob/3205639a1bf0d8d126f67e7f2a88e48387f5e32a/Generate.py#L151-L159",
+              "locator": "Generate.py#L151-L159"
+            },
             {
               "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs42256-025-01095-7/MediaObjects/42256_2025_1095_MOESM1_ESM.pdf",
               "locator": "Section S3, implementation of baselines and Supplementary Tables 1–3"
@@ -8023,7 +8167,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "main.py reads typed density points from an input directory and loads the selected model. Explicit input and model paths are needed because the parser defaults are empty. The template without paths is incomplete.",
@@ -8058,8 +8202,16 @@
         },
         "split": {
           "status": "reported",
-          "detail": "Approximately two million filtered molecules supply calculated-density pretraining. DUD-E has 101 receptors for CalED. The 92 matched experimental structures belong to ExpED.",
+          "detail": "Approximately two million filtered molecules supply calculated-density pretraining. DUD-E has 101 receptors for CalED. The 92 matched experimental structures belong to ExpED. The CLI passes an input directory to the evaluation loader. It does not identify which inputs constitute the 101-receptor CalED comparison.",
           "sources": [
+            {
+              "source": "https://github.com/JiahaoChen1/EDMolGPT/blob/c57061a21b8e97ef64cd8a19b346852ec7858595/main.py#L77-L86",
+              "locator": "main.py#L77-L86"
+            },
+            {
+              "source": "https://github.com/JiahaoChen1/EDMolGPT/blob/c57061a21b8e97ef64cd8a19b346852ec7858595/main.py#L185-L195",
+              "locator": "main.py#L185-L195"
+            },
             {
               "source": "https://proceedings.mlr.press/v306/chen26ai.html",
               "locator": "Section 4.1 and Appendix F.1"
@@ -8068,8 +8220,12 @@
         },
         "protocol": {
           "status": "reported",
-          "detail": "The paper generates 1,000 molecules per receptor. It evaluates ECFP4 recovery above 0.5 and Glide SP min-in-place versus redocking. The public parser defaults to 100, so sample budgets differ.",
+          "detail": "The paper generates 1,000 molecules per receptor. It evaluates ECFP4 recovery above 0.5 and Glide SP min-in-place versus redocking. The public parser defaults to 100, so sample budgets differ. The writer counts saved molecules and skips exceptions. That counter does not measure recovery or affinity.",
           "sources": [
+            {
+              "source": "https://github.com/JiahaoChen1/EDMolGPT/blob/c57061a21b8e97ef64cd8a19b346852ec7858595/main.py#L172-L181",
+              "locator": "main.py#L172-L181"
+            },
             {
               "source": "https://proceedings.mlr.press/v306/chen26ai.html",
               "locator": "Section 4.1, recovery and binding affinity"
@@ -8184,7 +8340,7 @@
       ],
       "inputScope": "paper",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "unverified",
           "detail": "The official repository announces a future release. Its inspected revision contains a README only. Algorithm 2 is the paper procedure.",
@@ -8328,7 +8484,7 @@
       ],
       "inputScope": "paper",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "unverified",
           "detail": "The paper specifies the sampling procedure. No corresponding public author entry point was verified.",
@@ -8815,7 +8971,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "funcbind/sample_fb.py selects the small-molecule test loader with sample_fb_crossdocked.yaml (xdocked). The single-PDB example uses a separate configuration.",
@@ -8849,9 +9005,17 @@
           ]
         },
         "split": {
-          "status": "reported",
-          "detail": "The small-molecule benchmark reports 99,900 train, 100 validation and 100 test pairs. Preprocessing reads split_by_name.pt and exports train/test tensors. Check validation selection separately.",
+          "status": "code_reviewed",
+          "detail": "Preprocessing exports train and test tensors from split_by_name.pt. The loader shuffles data_train.pt with seed 1234 and reserves the last 100 for validation. Test uses data_test.pt. The paper reports 99,900 / 100 / 100. The resulting IDs were not reconstructed.",
           "sources": [
+            {
+              "source": "https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/dataset/dataset_crossdocked.py#L13-L31",
+              "locator": "funcbind/dataset/dataset_crossdocked.py#L13-L31"
+            },
+            {
+              "source": "https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/dataset/preprocess_crossdocked.py#L111-L115",
+              "locator": "funcbind/dataset/preprocess_crossdocked.py#L111-L115"
+            },
             {
               "source": "https://arxiv.org/abs/2511.15906",
               "locator": "p. 6, CrossDocked2020 experiments"
@@ -8863,9 +9027,21 @@
           ]
         },
         "protocol": {
-          "status": "reported",
-          "detail": "The small-molecule comparison distinguishes direct scoring, local relaxation and full redocking. Table 1 includes strain and clash metrics. Antibody and macrocycle results use different tasks.",
+          "status": "code_reviewed",
+          "detail": "The CrossDocked evaluator extracts score_only and minimize for vina_score and vina_full. It also reads dock for vina_full or vina_dock. The aggregate script filters score and minimum values above 15 separately. The same cutoff is absent from the dock branch. The paper also reports strain and clashes.",
           "sources": [
+            {
+              "source": "https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/metrics/metrics_crossdocked.py#L58-L78",
+              "locator": "funcbind/metrics/metrics_crossdocked.py#L58-L78"
+            },
+            {
+              "source": "https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/utils/evaluation/docking_vina.py#L189-L208",
+              "locator": "funcbind/utils/evaluation/docking_vina.py#L189-L208"
+            },
+            {
+              "source": "https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/metrics/aggregate_metrics.py#L75-L98",
+              "locator": "funcbind/metrics/aggregate_metrics.py#L75-L98"
+            },
             {
               "source": "https://arxiv.org/abs/2511.15906",
               "locator": "pp. 6–7, small-molecule metrics and Table 1"
@@ -8876,8 +9052,8 @@
       "auditLabels": {
         "entry": "Code inspected",
         "weights": "File listed",
-        "split": "Paper reports",
-        "protocol": "Paper reports"
+        "split": "Code inspected",
+        "protocol": "Code inspected"
       },
       "task": {
         "value": "De novo",
@@ -8930,16 +9106,16 @@
         "locator": "Abstract"
       },
       "dataset": {
-        "value": "CrossDocked2020 · 99,900 / 100 / 100 (train / validation / test)",
-        "status": "reported",
-        "sourceId": "funcbind-paper",
-        "locator": "p. 6, CrossDocked2020 experiments"
+        "value": "CrossDocked · split_by_name.pt, last 100 shuffled training pairs for validation",
+        "status": "code_reviewed",
+        "sourceId": "funcbind-da60ab620e52",
+        "locator": "funcbind/dataset/dataset_crossdocked.py#L13-L31"
       },
       "dockingProtocol": {
-        "value": "VinaScore / VinaMin / VinaDock · small-molecule task",
-        "status": "reported",
-        "sourceId": "funcbind-paper",
-        "locator": "pp. 6–7, small-molecule metrics and Table 1"
+        "value": "CrossDocked · Vina score and minimize, redocking in vina_full",
+        "status": "code_reviewed",
+        "sourceId": "funcbind-68bdf691993c",
+        "locator": "funcbind/metrics/metrics_crossdocked.py#L58-L78"
       },
       "atomCount": {
         "value": "Unknown",
@@ -9652,7 +9828,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "test_npz.py reads a processed test.npz with pocket features and separate hydrogen-bond and hydrophobic interaction tensors. The single-structure script is a different interface.",
@@ -9700,9 +9876,13 @@
           ]
         },
         "protocol": {
-          "status": "reported",
-          "detail": "For each of 100 test complexes, 100 ligands are generated. Cosine similarity compares residue-wise interaction patterns to the reference. The Vina-GPU+ redocking illustration is a separate analysis.",
+          "status": "code_reviewed",
+          "detail": "The test loop reports validity using non-null processed molecules divided by all attempted batch slots, before truncating the saved outputs. The paper uses residue-wise cosine similarity. Its Vina-GPU+ example concerns redocking. The interaction metric and docking setup remain unverified in this route.",
           "sources": [
+            {
+              "source": "https://github.com/sekijima-lab/DiffPharma/blob/3ef781142cab3accaddab03b8ec4be860e878eed/test_npz.py#L173-L209",
+              "locator": "test_npz.py#L173-L209"
+            },
             {
               "source": "https://doi.org/10.1038/s44386-026-00040-x",
               "locator": "Results, interaction reproducibility and Fig. 5"
@@ -9718,7 +9898,7 @@
         "entry": "Code inspected",
         "weights": "File listed",
         "split": "Code inspected",
-        "protocol": "Paper reports"
+        "protocol": "Code inspected"
       },
       "task": {
         "value": "Interaction-guided generation",
@@ -10328,7 +10508,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "GraphBP/main_gen.py enables known_binding_site. Runner.generate reads the receptor and a ligand to define the site from its center. The default runner requires selected_test_targets.types.",
@@ -10359,8 +10539,12 @@
         },
         "split": {
           "status": "partial",
-          "detail": "CrossDocked2020 uses LiGAN-style train0/test0 files with a corrected training list. The selected_test_targets.types subset referenced by the runner was not located in the tree.",
+          "detail": "CrossDocked2020 uses LiGAN-style train0/test0 files with a corrected training list. The selected_test_targets.types subset referenced by the runner was not located in the tree. The setup script retrieves train0 and test0. Those files alone do not resolve the selected subset.",
           "sources": [
+            {
+              "source": "https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/GraphBP/download_data.sh#L9-L15",
+              "locator": "GraphBP/download_data.sh#L9-L15"
+            },
             {
               "source": "https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/README.md#L25-L35",
               "locator": "README.md#L25-L35"
@@ -10376,9 +10560,17 @@
           ]
         },
         "protocol": {
-          "status": "reported",
-          "detail": "The paper applies UFF refinement, then Vina minimization and CNN scoring through Gnina. The provided generation script requests 100 molecules per input pair. main_eval.py alone does not establish replication of the external scorer.",
+          "status": "code_reviewed",
+          "detail": "main_eval.py counts chemical validity after bond assignment and before optional UFF. The default enables ligand-only UFF and can skip failed minimizations. The paper’s subsequent Gnina minimization and CNN scoring remain paper-level evidence.",
           "sources": [
+            {
+              "source": "https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/GraphBP/main_eval.py#L125-L149",
+              "locator": "GraphBP/main_eval.py#L125-L149"
+            },
+            {
+              "source": "https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/GraphBP/main_eval.py#L19-L21",
+              "locator": "GraphBP/main_eval.py#L19-L21"
+            },
             {
               "source": "https://proceedings.mlr.press/v162/liu22m.html",
               "locator": "p. 7, evaluation metrics"
@@ -10398,7 +10590,7 @@
         "entry": "Code inspected",
         "weights": "File listed",
         "split": "Partial evidence",
-        "protocol": "Paper reports"
+        "protocol": "Code inspected"
       },
       "task": {
         "value": "De novo",
@@ -10492,7 +10684,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "motif_sample.py reads an indexed test pair, the ligand-derived center, a motif vocabulary and the configured weights.",
@@ -10526,9 +10718,25 @@
           ]
         },
         "split": {
-          "status": "partial",
-          "detail": "The release includes data/split_by_name.pt. The data README describes CrossDocked, but configs/sample.yml points to pdbbind_pocket10. Do not assert identical split membership without checking the files.",
+          "status": "code_reviewed",
+          "detail": "The sampling configuration points to pdbbind_pocket10. The loader drops split names missing from name2id. The sampler selects an indexed item from the test subset. Training points to crossdocked_pocket10. The shared split filename does not establish identical membership.",
           "sources": [
+            {
+              "source": "https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/configs/sample.yml#L1-L4",
+              "locator": "configs/sample.yml#L1-L4"
+            },
+            {
+              "source": "https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/utils/datasets/__init__.py#L7-L19",
+              "locator": "utils/datasets/__init__.py#L7-L19"
+            },
+            {
+              "source": "https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/motif_sample.py#L502-L509",
+              "locator": "motif_sample.py#L502-L509"
+            },
+            {
+              "source": "https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/configs/train_model.yml#L52-L54",
+              "locator": "configs/train_model.yml#L52-L54"
+            },
             {
               "source": "https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/configs/sample.yml#L1-L7",
               "locator": "configs/sample.yml#L1-L7"
@@ -10565,7 +10773,7 @@
       "auditLabels": {
         "entry": "Code inspected",
         "weights": "File listed",
-        "split": "Partial evidence",
+        "split": "Code inspected",
         "protocol": "Code inspected"
       },
       "task": {
@@ -10621,10 +10829,10 @@
         "locator": "Fragment construction and sampling description"
       },
       "dataset": {
-        "value": "Unknown",
-        "status": "unknown",
-        "sourceId": "flag-paper",
-        "locator": "Unverified for this configuration"
+        "value": "Sample YAML · pdbbind_pocket10 with split_by_name.pt, test subset",
+        "status": "code_reviewed",
+        "sourceId": "flag-826c3e213963",
+        "locator": "configs/sample.yml#L1-L4"
       },
       "dockingProtocol": {
         "value": "motif_sample.py · Vina score, optimize, then top docked pose",
@@ -10662,7 +10870,7 @@
       ],
       "inputScope": "paper",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "unverified",
           "detail": "main_gen.py exposes unconditional sampling parameters. Its CLI has no verified protein-pocket input. The published SBDD experiment is retained at paper level.",
@@ -10808,7 +11016,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "The original archive contains generate.py and configs/generate/fg_linker_stage.yml. The authors also point to CBGBench, which separates functional-group and linker configurations. Keep the two implementations distinct.",
@@ -10829,8 +11037,28 @@
         },
         "weights": {
           "status": "partial",
-          "detail": "CBGBench names 951000.pt and 4840000.pt for separate stages, but its weight table is unfinished. The original archive does not establish an accessible trained pair.",
+          "detail": "The authors released the sequential strategy. The later CBGBench listing contains two distinct pretrained.pt files, one each for functional groups and linkers. These files belong to the benchmark. The original archive still lacks a verified matching model and size predictors.",
           "sources": [
+            {
+              "source": "https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/README.MD#L241-L262",
+              "locator": "CBGBench README.MD#L241-L262"
+            },
+            {
+              "source": "https://drive.google.com/drive/folders/1v9hd3ePyxT2Aafe0W3gnb8kY9mJ8Jag0",
+              "locator": "CBGBench · denovo/d3fg_fg/pretrained.pt"
+            },
+            {
+              "source": "https://drive.google.com/drive/folders/1McIrjPCD15A5Ayhl2w1gosgnQpqheWGM",
+              "locator": "CBGBench · denovo/d3fg_linker/pretrained.pt"
+            },
+            {
+              "source": "https://github.com/EDAPINENUT/D3FG/issues/1#issuecomment-2350891259",
+              "locator": "D3FG issue 1 · release scope"
+            },
+            {
+              "source": "https://github.com/EDAPINENUT/CBGBench/issues/13#issuecomment-2682430029",
+              "locator": "CBGBench issue 13 · FG upload"
+            },
             {
               "source": "https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/README.MD#L144-L165",
               "locator": "README.MD#L144-L165"
@@ -10868,9 +11096,13 @@
           ]
         },
         "protocol": {
-          "status": "reported",
-          "detail": "The study collects 100 valid molecules per pocket, reconstructs bonds with Open Babel and refines with UFF before evaluation. Vina and Gnina docking are distinct metrics. The CBGBench configuration requests 200 samples.",
+          "status": "code_reviewed",
+          "detail": "The archive exposes separate Vina and Gnina branches. Its default list includes vina_full while the redocking branch checks vina_dock. Default redocking cannot be inferred. The paper reports 100 valid molecules per pocket with Open Babel reconstruction and UFF refinement. CBGBench requests 200 samples.",
           "sources": [
+            {
+              "source": "https://github.com/EDAPINENUT/D3FG/blob/4a14484cd3e6bb0f214b52dc11de472b3bbafa67/d3fg.zip",
+              "locator": "d3fg.zip → d3fg/evaluate.py, lines 35–55 and 78–85"
+            },
             {
               "source": "https://arxiv.org/pdf/2306.13769",
               "locator": "pp. 7–8, setup and affinity evaluation"
@@ -10886,7 +11118,7 @@
         "entry": "Code inspected",
         "weights": "Partial evidence",
         "split": "Code inspected",
-        "protocol": "Paper reports"
+        "protocol": "Code inspected"
       },
       "task": {
         "value": "De novo",
@@ -10946,10 +11178,10 @@
         "locator": "d3fg.zip → d3fg/configs/generate/fg_linker_stage.yml, dataset"
       },
       "dockingProtocol": {
-        "value": "UFF refinement before Vina and Gnina docking",
-        "status": "reported",
-        "sourceId": "d3fg-850dd9fce858",
-        "locator": "pp. 7–8, setup and affinity evaluation"
+        "value": "Two-stage evaluator · optional Vina score, minimize, dock and Gnina",
+        "status": "code_reviewed",
+        "sourceId": "d3fg-ea78413a93a4",
+        "locator": "d3fg.zip → d3fg/evaluate.py, lines 35–55 and 78–85"
       },
       "atomCount": {
         "value": "Unknown",
@@ -10976,7 +11208,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "The paper repository delegates to CBGBench. Its sample.py names configs/denovo/test/diffbp.yml for de novo sampling. The loader appends a tag and checkpoint suffix to a path already ending in .pt. Reconcile this before use.",
@@ -11001,8 +11233,20 @@
         },
         "weights": {
           "status": "partial",
-          "detail": "The benchmark names 4848000.pt, but its pretrained-weight table is unfinished. A matching accessible weight file was not verified.",
+          "detail": "The author-linked benchmark YAML names 4848000.pt. A later README illustrates pretrained.pt. The inspected de novo folder listed five subfolders and no DiffBP entry. This leaves the matching checkpoint unresolved.",
           "sources": [
+            {
+              "source": "https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/README.MD#L241-L262",
+              "locator": "CBGBench README.MD#L241-L262"
+            },
+            {
+              "source": "https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/configs/denovo/test/diffbp.yml#L1-L9",
+              "locator": "CBGBench configs/denovo/test/diffbp.yml#L1-L9"
+            },
+            {
+              "source": "https://drive.google.com/drive/folders/1uWQVc07Zp9jDHP3CmLhPx9NSWi1qk08T",
+              "locator": "CBGBench · de novo folder listing"
+            },
             {
               "source": "https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/configs/denovo/test/diffbp.yml#L1-L4",
               "locator": "configs/denovo/test/diffbp.yml#L1-L4"
@@ -11028,9 +11272,25 @@
           ]
         },
         "protocol": {
-          "status": "reported",
-          "detail": "The original paper uses the Gnina CNN affinity estimate for relative binding and the share of better-than-reference proposals. The benchmark implementation can have a different evaluator.",
+          "status": "code_reviewed",
+          "detail": "The author-linked benchmark runs all three modes and reports means and medians before a separate negative-docking-score filter. The paper instead reports Gnina CNN affinity and the share of better-than-reference proposals. Do not compare these columns directly.",
           "sources": [
+            {
+              "source": "https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/evaluate_scripts/evaluate_chem_single.py#L44-L63",
+              "locator": "CBGBench evaluate_scripts/evaluate_chem_single.py#L44-L63"
+            },
+            {
+              "source": "https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/evaluate_scripts/evaluate_chem_single.py#L123-L135",
+              "locator": "CBGBench evaluate_scripts/evaluate_chem_single.py#L123-L135"
+            },
+            {
+              "source": "https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/evaluate_scripts/evaluate.sh#L19-L28",
+              "locator": "CBGBench evaluate_scripts/evaluate.sh#L19-L28"
+            },
+            {
+              "source": "https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/README.MD#L206-L213",
+              "locator": "CBGBench README.MD#L206-L213"
+            },
             {
               "source": "https://arxiv.org/pdf/2211.11214",
               "locator": "Section 5.1, metrics"
@@ -11042,7 +11302,7 @@
         "entry": "Code inspected",
         "weights": "Partial evidence",
         "split": "Code inspected",
-        "protocol": "Paper reports"
+        "protocol": "Code inspected"
       },
       "task": {
         "value": "De novo",
@@ -11100,10 +11360,10 @@
         "locator": "configs/denovo/test/diffbp.yml#L6-L12"
       },
       "dockingProtocol": {
-        "value": "Original paper · Gnina CNN affinity",
-        "status": "reported",
-        "sourceId": "diffbp-ed049b1198be",
-        "locator": "Section 5.1, metrics"
+        "value": "CBGBench · Vina score, minimize and redock",
+        "status": "code_reviewed",
+        "sourceId": "diffbp-6e1adcd9f216",
+        "locator": "CBGBench evaluate_scripts/evaluate_chem_single.py#L44-L63"
       },
       "atomCount": {
         "value": "Unknown",
@@ -11459,7 +11719,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-23",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "extend_scaffold_crossdock.py obtains a Murcko scaffold from the reference test SDF, skips empty scaffolds and defines a 7 Å pocket from that ligand.",
@@ -11508,8 +11768,20 @@
         },
         "protocol": {
           "status": "partial",
-          "detail": "The scaffold script offers docking-based fragment acceptance. The separate benchmark analyzer exposes QVina2, but the exact final evaluation of this scaffold subset was not established.",
+          "detail": "The CLI describes docking-based fragment acceptance. In this revision the rejection_sampling flag only triggers a message. The wrapper skips reconstruction failures before export. The separate QVina2 analyzer does not establish a final evaluation on this scaffold subset.",
           "sources": [
+            {
+              "source": "https://github.com/keiserlab/autofragdiff/blob/84f0885cb12e6ac4abc7558870f8d304c78c8a38/extend_scaffold_crossdock.py#L46-L49",
+              "locator": "extend_scaffold_crossdock.py#L46-L49"
+            },
+            {
+              "source": "https://github.com/keiserlab/autofragdiff/blob/84f0885cb12e6ac4abc7558870f8d304c78c8a38/extend_scaffold_crossdock.py#L69-L74",
+              "locator": "extend_scaffold_crossdock.py#L69-L74"
+            },
+            {
+              "source": "https://github.com/keiserlab/autofragdiff/blob/84f0885cb12e6ac4abc7558870f8d304c78c8a38/extend_scaffold_crossdock.py#L208-L217",
+              "locator": "extend_scaffold_crossdock.py#L208-L217"
+            },
             {
               "source": "https://github.com/keiserlab/autofragdiff/blob/84f0885cb12e6ac4abc7558870f8d304c78c8a38/extend_scaffold_crossdock.py#L43-L52",
               "locator": "extend_scaffold_crossdock.py#L43-L52"
@@ -11619,7 +11891,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "sample.py restores the dataset from checkpoint metadata, then iterates over a configured range of test indices.",
@@ -11945,7 +12217,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "scripts/sample_multi_guided_diffusion.py selects a test example and loads a diffusion backbone plus objective-specific guide checkpoints. The example combines QED, SA and binding affinity.",
@@ -11970,8 +12242,12 @@
         },
         "weights": {
           "status": "documented",
-          "detail": "The authors link one folder for the backbone and guide models. The YAML specifies distinct checkpoints. The hosted file list could not be independently confirmed.",
+          "detail": "The authors link one folder for the backbone and guide models. The YAML specifies distinct checkpoints. The hosted file list could not be independently confirmed. A user reported a broken link. That report does not establish permanent removal.",
           "sources": [
+            {
+              "source": "https://github.com/MoleculeAI/TAGMol/issues/4",
+              "locator": "Issue 4 · user report"
+            },
             {
               "source": "https://github.com/MoleculeAI/TAGMol/blob/58cf0d75d829b711444bc5e7eb90a50073c43762/README.md#L40-L42",
               "locator": "README.md#L40-L42"
@@ -12433,7 +12709,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "The NeurIPS supplement includes train_bfn_for_sample.py and a trainer.test call. The script changes to an author-local directory. Its default PDGFRb/sample_default.yaml was not found in the package. Verify the active guidance branch.",
@@ -12477,16 +12753,16 @@
           ]
         },
         "protocol": {
-          "status": "reported",
-          "detail": "The study uses 100 proposals per test protein across 100 proteins. Its score and docking columns span Vina, SMINA and GNINA. The packaged checkpoint configuration says 10 samples and vina_score. A default run would not establish this table.",
+          "status": "code_reviewed",
+          "detail": "The supplementary evaluator computes direct scoring and minimization in both vina_score and vina_dock, adding redocking only for vina_dock. Its QVina branch raises NotImplementedError. The saved configuration specifies 10 samples and vina_score. The paper uses 100 proposals per protein across 100 proteins and includes SMINA and GNINA. Those columns remain paper-level evidence.",
           "sources": [
-            {
-              "source": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/b6d0df730c5976ad918bbf4fb30afe7d-Abstract-Conference.html",
-              "locator": "Section 6, Table 1"
-            },
             {
               "source": "https://proceedings.neurips.cc/paper_files/paper/2025/file/b6d0df730c5976ad918bbf4fb30afe7d-Supplemental-Conference.zip",
               "locator": "NeurIPS supplement (ZIP) → source_code.zip → CByG/checkpoints/config.yaml, lines 83–91"
+            },
+            {
+              "source": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/b6d0df730c5976ad918bbf4fb30afe7d-Abstract-Conference.html",
+              "locator": "Section 6, Table 1"
             }
           ]
         }
@@ -12495,7 +12771,7 @@
         "entry": "Code inspected",
         "weights": "File listed",
         "split": "Code inspected",
-        "protocol": "Paper reports"
+        "protocol": "Code inspected"
       },
       "task": {
         "value": "Property-guided generation",
@@ -12555,10 +12831,10 @@
         "locator": "NeurIPS supplement (ZIP) → source_code.zip → CByG/checkpoints/config.yaml, lines 28–44"
       },
       "dockingProtocol": {
-        "value": "Study · scoring and docking with Vina, SMINA and GNINA",
-        "status": "reported",
-        "sourceId": "cbyg-paper",
-        "locator": "Section 6, Table 1"
+        "value": "Supplement · Vina score and minimize, optional redocking",
+        "status": "code_reviewed",
+        "sourceId": "cbyg-dfaf29294540",
+        "locator": "NeurIPS supplement → source_code.zip → CByG/core/evaluation/metrics.py, lines 101–119"
       },
       "atomCount": {
         "value": "Saved configuration specifies a prior",
@@ -12585,7 +12861,7 @@
       ],
       "inputScope": "paper",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "unverified",
           "detail": "The proceedings describe DeCoDe and an IRDiff-based extension. No dedicated author sampling script for this version was verified.",
@@ -13247,7 +13523,7 @@
       ],
       "inputScope": "entrypoint",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "code_reviewed",
           "detail": "scripts/generation_from_pdb.py reads a protein and a reference ligand for site definition and centering. The provided configuration selects SPINDR and leaves fragment_path empty.",
@@ -13281,9 +13557,21 @@
           ]
         },
         "split": {
-          "status": "reported",
-          "detail": "After filtering, SPINDR contains 35,333 / 68 / 223 training, validation and test pairs. CrossDocked contains 94,981 / 5,000 / 100. Keep the matching model and vocabulary together.",
+          "status": "code_reviewed",
+          "detail": "The SPINDR loader selects distinct processed files by split name. The paper reports 35,333 / 68 / 223 pairs after filtering. The CrossDocked counts of 94,981 / 5,000 / 100 belong to a separate experiment. Exact membership was not checked.",
           "sources": [
+            {
+              "source": "https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/src/neat/dataset/dataset_spindr.py#L182-L201",
+              "locator": "src/neat/dataset/dataset_spindr.py#L182-L201"
+            },
+            {
+              "source": "https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/src/neat/dataset/dataset_spindr.py#L231-L246",
+              "locator": "src/neat/dataset/dataset_spindr.py#L231-L246"
+            },
+            {
+              "source": "https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/scripts/config_files/config_evaluation.yaml#L1-L3",
+              "locator": "scripts/config_files/config_evaluation.yaml#L1-L3"
+            },
             {
               "source": "https://arxiv.org/abs/2609.05097",
               "locator": "Section 4.1, SPINDR and CrossDocked"
@@ -13295,9 +13583,17 @@
           ]
         },
         "protocol": {
-          "status": "reported",
-          "detail": "Gnina v1.1 gives Vina scores before and after local minimization. The paper separately measures strain and clashes with PoseCheck. Explicit hydrogens affect the comparisons.",
+          "status": "code_reviewed",
+          "detail": "When compute_vina is enabled the evaluator calls Gnina twice on the generated and reference ligands, marks minimized outputs with _min and retains input-pose scores separately. The paper specifies v1.1 and separate PoseCheck metrics. The executable version was not tested.",
           "sources": [
+            {
+              "source": "https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/scripts/evaluation.py#L876-L887",
+              "locator": "scripts/evaluation.py#L876-L887"
+            },
+            {
+              "source": "https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/src/neat/utils/sbdd_metrics.py#L18-L50",
+              "locator": "src/neat/utils/sbdd_metrics.py#L18-L50"
+            },
             {
               "source": "https://arxiv.org/abs/2609.05097",
               "locator": "p. 7, metrics and supplementary evaluation"
@@ -13312,8 +13608,8 @@
       "auditLabels": {
         "entry": "Code inspected",
         "weights": "File listed",
-        "split": "Paper reports",
-        "protocol": "Paper reports"
+        "split": "Code inspected",
+        "protocol": "Code inspected"
       },
       "task": {
         "value": "De novo",
@@ -13365,16 +13661,16 @@
         "locator": "Abstract"
       },
       "dataset": {
-        "value": "SPINDR · 35,333 / 68 / 223 after filtering",
-        "status": "reported",
-        "sourceId": "neat-pocket-paper",
-        "locator": "Section 4.1, SPINDR and CrossDocked"
+        "value": "SPINDR · separate train_data.pt, val_data.pt and test_data.pt",
+        "status": "code_reviewed",
+        "sourceId": "neat-pocket-4b71b8a632a8",
+        "locator": "src/neat/dataset/dataset_spindr.py#L182-L201"
       },
       "dockingProtocol": {
-        "value": "Gnina v1.1 · input pose and local minimization",
-        "status": "reported",
-        "sourceId": "neat-pocket-paper",
-        "locator": "p. 7, metrics and supplementary evaluation"
+        "value": "Gnina · score only and local minimization",
+        "status": "code_reviewed",
+        "sourceId": "neat-pocket-882ca598e1dc",
+        "locator": "scripts/evaluation.py#L876-L887"
       },
       "atomCount": {
         "value": "A maximum of 100 atoms is configured. It is a ceiling, not a requested atom count.",
@@ -13401,7 +13697,7 @@
       ],
       "inputScope": "paper",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "unverified",
           "detail": "The paper describes pocket, scaffold and conservation inputs. No released inference command matching this task was verified.",
@@ -13704,7 +14000,7 @@
       ],
       "inputScope": "paper",
       "audit": {
-        "checked": "2026-12-21",
+        "checked": "2026-12-24",
         "entry": {
           "status": "unverified",
           "detail": "The publication names haichengyi/DiffFBDD. The GitHub API returned 404 for that path at the audit date. No alternate author implementation was verified.",
@@ -13937,7 +14233,7 @@
       "url": "https://doi.org/10.1039/D6DD00558F",
       "kind": "paper",
       "version": "Digital Discovery · 2026",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pocket2mol-paper",
@@ -14002,7 +14298,7 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575641/",
       "kind": "paper",
       "version": "Paper · 2024",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "localReferenceIds": [
         "local-18"
       ]
@@ -14013,7 +14309,7 @@
       "url": "https://github.com/OdinZhang/FragGen",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pmdm-paper",
@@ -14021,7 +14317,7 @@
       "url": "https://www.nature.com/articles/s41467-024-46569-1",
       "kind": "paper",
       "version": "Paper · 2024",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "localReferenceIds": [
         "local-09"
       ]
@@ -14032,7 +14328,7 @@
       "url": "https://github.com/Layne-Huang/PMDM",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pilot-paper",
@@ -14040,7 +14336,7 @@
       "url": "https://doi.org/10.1039/D4SC03523B",
       "kind": "paper",
       "version": "Paper · 2024",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "localReferenceIds": [
         "local-08"
       ]
@@ -14051,7 +14347,7 @@
       "url": "https://github.com/jule-c/PILOT",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pocketflow-paper",
@@ -14059,7 +14355,7 @@
       "url": "https://www.nature.com/articles/s42256-024-00808-8",
       "kind": "paper",
       "version": "Paper · 2024",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "localReferenceIds": [
         "local-16"
       ]
@@ -14070,7 +14366,7 @@
       "url": "https://github.com/Saoge123/PocketFlow",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "druggps-paper",
@@ -14097,7 +14393,7 @@
       "url": "https://proceedings.mlr.press/v235/pinheiro24a.html",
       "kind": "paper",
       "version": "Paper · 2024",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "localReferenceIds": [
         "local-03"
       ]
@@ -14108,7 +14404,7 @@
       "url": "https://github.com/Genentech/Voxbind",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "sculptdrug-paper",
@@ -14116,7 +14412,7 @@
       "url": "https://ojs.aaai.org/index.php/AAAI/article/download/37139/41101",
       "kind": "paper",
       "version": "Paper · 2026",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "localReferenceIds": [
         "local-20"
       ]
@@ -14127,7 +14423,7 @@
       "url": "https://github.com/decisionintelligence/SculptDrug",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pidiff-paper",
@@ -14135,7 +14431,7 @@
       "url": "https://www.sciencedirect.com/science/article/pii/S0010482524009508",
       "kind": "paper",
       "version": "Paper · 2024",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "localReferenceIds": [
         "local-22"
       ]
@@ -14146,7 +14442,7 @@
       "url": "https://github.com/hello-maker/PIDiff",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "yueldesign-paper",
@@ -14154,7 +14450,7 @@
       "url": "https://doi.org/10.1126/sciadv.aeb7045",
       "kind": "paper",
       "version": "Paper · 2026",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "localReferenceIds": [
         "local-24"
       ]
@@ -14165,7 +14461,7 @@
       "url": "https://github.com/hust220/yuel_design",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "sefmol-paper",
@@ -14208,7 +14504,7 @@
       "url": "https://openreview.net/forum?id=kJqXEPXMsE0",
       "kind": "paper",
       "version": "Paper · 2023",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "targetdiff-code",
@@ -14216,7 +14512,7 @@
       "url": "https://github.com/guanjq/targetdiff",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffsbdd-paper",
@@ -14272,7 +14568,7 @@
       "url": "https://doi.org/10.1039/D4SC05211K",
       "kind": "paper",
       "version": "Paper · 2025",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "topmt-code",
@@ -14280,7 +14576,7 @@
       "url": "https://github.com/aeghnnsw/TopMT",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "flowr-paper",
@@ -14320,7 +14616,7 @@
       "url": "https://doi.org/10.1021/acs.jcim.4c01385",
       "kind": "paper",
       "version": "Paper · 2025",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffint-code",
@@ -14328,7 +14624,7 @@
       "url": "https://github.com/sekijima-lab/DiffInt",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "irdiff-paper",
@@ -14352,7 +14648,7 @@
       "url": "https://doi.org/10.1038/s42256-023-00775-6",
       "kind": "paper",
       "version": "Paper · 2024",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "lingo3dmol-code",
@@ -14360,7 +14656,7 @@
       "url": "https://github.com/stonewiseAIDrugDesign/Lingo3DMol",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "surfgen-paper",
@@ -14384,7 +14680,7 @@
       "url": "https://doi.org/10.1038/s41467-025-65542-0",
       "kind": "paper",
       "version": "Paper · 2026",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "epmolgen-code",
@@ -14392,7 +14688,7 @@
       "url": "https://github.com/atzhenyuyang/EPMolGen",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "wang-ed-paper",
@@ -14400,7 +14696,7 @@
       "url": "https://doi.org/10.1038/s41598-022-19363-6",
       "kind": "paper",
       "version": "Paper · 2022",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "ed2mol-paper",
@@ -14408,7 +14704,7 @@
       "url": "https://doi.org/10.1038/s42256-025-01095-7",
       "kind": "paper",
       "version": "Paper · 2025",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "ed2mol-code",
@@ -14416,7 +14712,7 @@
       "url": "https://github.com/pineappleK/ED2Mol",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "edmolgpt-paper",
@@ -14424,7 +14720,7 @@
       "url": "https://proceedings.mlr.press/v306/chen26ai.html",
       "kind": "paper",
       "version": "Paper · 2026",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "edmolgpt-code",
@@ -14432,7 +14728,7 @@
       "url": "https://github.com/JiahaoChen1/EDMolGPT",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "flexsbdd-paper",
@@ -14440,7 +14736,7 @@
       "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/60fb8cf8000f0386063fb24ead366330-Abstract-Conference.html",
       "kind": "paper",
       "version": "Paper · 2024",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "dynamicflow-paper",
@@ -14448,7 +14744,7 @@
       "url": "https://openreview.net/forum?id=9qS3HzSDNv",
       "kind": "paper",
       "version": "Paper · 2025",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "ar-paper",
@@ -14488,7 +14784,7 @@
       "url": "https://arxiv.org/abs/2511.15906",
       "kind": "paper",
       "version": "Preprint · 2025",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "funcbind-code",
@@ -14496,7 +14792,7 @@
       "url": "https://github.com/prescient-design/funcbind",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "smiles3d-paper",
@@ -14552,7 +14848,7 @@
       "url": "https://doi.org/10.1038/s44386-026-00040-x",
       "kind": "paper",
       "version": "Paper · 2026",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffpharma-code",
@@ -14560,7 +14856,7 @@
       "url": "https://github.com/sekijima-lab/DiffPharma",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "bind-paper",
@@ -14600,7 +14896,7 @@
       "url": "https://proceedings.mlr.press/v162/liu22m.html",
       "kind": "paper",
       "version": "Paper · 2022",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "graphbp-code",
@@ -14608,7 +14904,7 @@
       "url": "https://github.com/divelab/GraphBP",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "flag-paper",
@@ -14616,7 +14912,7 @@
       "url": "https://openreview.net/forum?id=Rq13idF0F73",
       "kind": "paper",
       "version": "Paper · 2023",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "flag-code",
@@ -14624,7 +14920,7 @@
       "url": "https://github.com/zaixizhang/FLAG",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "molcode-paper",
@@ -14632,7 +14928,7 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10411624/",
       "kind": "paper",
       "version": "Paper · 2023",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "molcode-code",
@@ -14640,7 +14936,7 @@
       "url": "https://github.com/zaixizhang/MolCode",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "d3fg-paper",
@@ -14648,7 +14944,7 @@
       "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/6cdd4ce9330025967dd1ed0bed3010f5-Abstract.html",
       "kind": "paper",
       "version": "Paper · 2023",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "d3fg-code",
@@ -14656,7 +14952,7 @@
       "url": "https://github.com/EDAPINENUT/D3FG",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffbp-paper",
@@ -14664,7 +14960,7 @@
       "url": "https://doi.org/10.1039/D4SC05894A",
       "kind": "paper",
       "version": "Paper · 2025",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffbp-code",
@@ -14672,7 +14968,7 @@
       "url": "https://github.com/EDAPINENUT/DiffBP",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "ipdiff-paper",
@@ -14696,7 +14992,7 @@
       "url": "https://arxiv.org/abs/2401.05370",
       "kind": "paper",
       "version": "Preprint · 2024",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "autofragdiff-code",
@@ -14704,7 +15000,7 @@
       "url": "https://github.com/keiserlab/autofragdiff",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "binddm-paper",
@@ -14712,7 +15008,7 @@
       "url": "https://ojs.aaai.org/index.php/AAAI/article/download/29162/30198",
       "kind": "paper",
       "version": "Paper · 2024",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "binddm-code",
@@ -14720,7 +15016,7 @@
       "url": "https://github.com/YangLing0818/BindDM",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "decompopt-paper",
@@ -14744,7 +15040,7 @@
       "url": "https://arxiv.org/abs/2406.01650",
       "kind": "paper",
       "version": "Preprint · 2024",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "tagmol-code",
@@ -14752,7 +15048,7 @@
       "url": "https://github.com/MoleculeAI/TAGMol",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffgui-paper",
@@ -14792,7 +15088,7 @@
       "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/b6d0df730c5976ad918bbf4fb30afe7d-Abstract-Conference.html",
       "kind": "paper",
       "version": "Paper · 2025",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "decode-paper",
@@ -14800,7 +15096,7 @@
       "url": "https://proceedings.mlr.press/v306/yang26z.html",
       "kind": "paper",
       "version": "Paper · 2026",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "omtra-paper",
@@ -14824,7 +15120,7 @@
       "url": "https://arxiv.org/abs/2609.05097",
       "kind": "paper",
       "version": "Preprint · 2026",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "neat-pocket-code",
@@ -14832,7 +15128,7 @@
       "url": "https://github.com/molinfo-vienna/NEAT-POCKET",
       "kind": "code",
       "version": "Repository record · execution and weights unverified",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffdecip-paper",
@@ -14840,7 +15136,7 @@
       "url": "https://arxiv.org/abs/2505.05874",
       "kind": "paper",
       "version": "Preprint · 2025",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "conditar-paper",
@@ -14864,7 +15160,7 @@
       "url": "https://doi.org/10.1109/JBHI.2024.3491318",
       "kind": "paper",
       "version": "Paper · 2025",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "pocket2mol-fc0071135ada",
@@ -14952,7 +15248,7 @@
       "url": "https://github.com/OdinZhang/FragGen/blob/9feb4bd83a466f9bbe4f785f54b67832d88f3ce0/gen_from_pdb.py#L68-L98",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "fraggen-d0b08bff9a9f",
@@ -14960,7 +15256,7 @@
       "url": "https://github.com/OdinZhang/FragGen/blob/9feb4bd83a466f9bbe4f785f54b67832d88f3ce0/configs/sample_dihedral.yml#L1-L11",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "fraggen-76ed40553749",
@@ -14968,7 +15264,7 @@
       "url": "https://github.com/OdinZhang/FragGen/blob/9feb4bd83a466f9bbe4f785f54b67832d88f3ce0/configs/sample_cartesian.yml#L1-L11",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "fraggen-8a26540b6a3d",
@@ -14976,7 +15272,7 @@
       "url": "https://github.com/OdinZhang/FragGen/blob/9feb4bd83a466f9bbe4f785f54b67832d88f3ce0/configs/sample_geomopt.yml#L1-L11",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pmdm-44789e5c3e1e",
@@ -15008,7 +15304,7 @@
       "url": "https://github.com/Layne-Huang/PMDM/blob/726a38477d0f3866977699d842202f0f1b01d9cd/sample_frag.py#L99-L116",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pmdm-3c2ba42415f7",
@@ -15016,7 +15312,7 @@
       "url": "https://github.com/Layne-Huang/PMDM/blob/726a38477d0f3866977699d842202f0f1b01d9cd/README.md#L110-L135",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pilot-09f360373d47",
@@ -15024,7 +15320,7 @@
       "url": "https://arxiv.org/abs/2405.14925",
       "kind": "article",
       "version": "Evidence link · arxiv.org",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pilot-6b657898e046",
@@ -15032,7 +15328,7 @@
       "url": "https://github.com/jule-c/PILOT/blob/0919b13fee42b550632c0e6a50f25cb570026c8a/experiments/generate_ligands_multi.py#L218-L244",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pilot-033275884a76",
@@ -15040,7 +15336,7 @@
       "url": "https://github.com/jule-c/PILOT/blob/0919b13fee42b550632c0e6a50f25cb570026c8a/experiments/data/ligand/process_crossdocked.py#L392-L403",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pilot-c282ea7e8a3c",
@@ -15048,7 +15344,7 @@
       "url": "https://github.com/jule-c/PILOT/blob/0919b13fee42b550632c0e6a50f25cb570026c8a/experiments/docking_multi.py#L349-L354",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pocketflow-45f6944430c5",
@@ -15056,15 +15352,15 @@
       "url": "https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/main_generate.py#L19-L24",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
-      "id": "pocketflow-f91ee122c3ef",
-      "title": "PocketFlow · 10142813",
-      "url": "https://zenodo.org/records/10142813",
-      "kind": "article",
-      "version": "Evidence link · zenodo.org",
-      "checked": "2026-12-23"
+      "id": "pocketflow-ad8a12acff28",
+      "title": "PocketFlow · finetuning.py L29-L31",
+      "url": "https://github.com/Saoge123/PocketFlow/blob/a31a5a03f7d12e6e69af83bdf56d9b28ed936fc9/finetuning.py#L29-L31",
+      "kind": "code",
+      "version": "Evidence link · github.com",
+      "checked": "2026-12-24"
     },
     {
       "id": "druggps-fceb9a8c0b82",
@@ -15104,7 +15400,7 @@
       "url": "https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/voxbind/sample_from_file.py#L17-L38",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "voxbind-564e71d79561",
@@ -15112,7 +15408,7 @@
       "url": "https://arxiv.org/abs/2405.03961",
       "kind": "article",
       "version": "Evidence link · arxiv.org",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "voxbind-7970e14c46e4",
@@ -15120,7 +15416,7 @@
       "url": "https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/voxbind/dataset/preprocess_crossdocked.py#L104-L110",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "voxbind-e1ae9f8ae329",
@@ -15128,7 +15424,7 @@
       "url": "https://github.com/Genentech/Voxbind/blob/863a94a05db526a5c7896eb8dbb204540c6480e7/README.md#L74-L85",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "sculptdrug-9e4ca8b70e02",
@@ -15136,7 +15432,7 @@
       "url": "https://arxiv.org/abs/2511.12489",
       "kind": "article",
       "version": "Evidence link · arxiv.org",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pidiff-bbfd2b5adc24",
@@ -15144,7 +15440,7 @@
       "url": "https://github.com/hello-maker/PIDiff/blob/1dee52dc4c999abb175d41c0ceda8c29f62908d7/scripts/sample_diffusion.py#L135-L166",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pidiff-30913997e195",
@@ -15152,7 +15448,7 @@
       "url": "https://github.com/hello-maker/PIDiff/blob/1dee52dc4c999abb175d41c0ceda8c29f62908d7/scripts/data_preparation/split_pl_dataset.py#L40-L62",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "pidiff-c0fb9e7f5439",
@@ -15160,7 +15456,7 @@
       "url": "https://github.com/hello-maker/PIDiff/blob/1dee52dc4c999abb175d41c0ceda8c29f62908d7/scripts/evaluate_diffusion.py#L42-L46",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "yueldesign-ee37cf63c0b5",
@@ -15168,7 +15464,7 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13060587/",
       "kind": "article",
       "version": "Evidence link · pmc.ncbi.nlm.nih.gov",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "yueldesign-8681b04ffa7e",
@@ -15176,7 +15472,7 @@
       "url": "https://github.com/hust220/yuel_design/blob/f2893c29b15989e55366887abec5f9ab1d78b4ad/yuel_design.py#L19-L36",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "yueldesign-4cdc13956007",
@@ -15184,7 +15480,7 @@
       "url": "https://github.com/hust220/yuel_design/blob/f2893c29b15989e55366887abec5f9ab1d78b4ad/data/MOAD/similarity_constrained_split.py#L184-L206",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "sefmol-24de5ed70675",
@@ -15280,7 +15576,7 @@
       "url": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/scripts/sample_for_pocket.py#L18-L85",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "targetdiff-2693fdcc2521",
@@ -15288,7 +15584,7 @@
       "url": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/models/molopt_score_model.py#L634-L704",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "targetdiff-65051cffe33e",
@@ -15296,7 +15592,7 @@
       "url": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/scripts/sample_for_pocket.py#L18-L40",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "targetdiff-c338e175dc24",
@@ -15304,7 +15600,7 @@
       "url": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/scripts/data_preparation/split_pl_dataset.py#L39-L60",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "targetdiff-352ab46bc811",
@@ -15312,7 +15608,7 @@
       "url": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/scripts/evaluate_diffusion.py#L42-L46",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "targetdiff-420b14139a4c",
@@ -15320,7 +15616,7 @@
       "url": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/configs/sampling.yml#L4-L10",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "targetdiff-e40d06941320",
@@ -15328,7 +15624,7 @@
       "url": "https://github.com/guanjq/targetdiff/blob/142f1eb7178480d435fe0b8cb95a99beb48997c7/scripts/sample_diffusion.py#L47-L56",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffsbdd-75eafc069be7",
@@ -15472,7 +15768,7 @@
       "url": "https://github.com/aeghnnsw/TopMT/blob/864bc43b86ac3d8ba5aa95c5ce7990bb62f49b78/scripts/sample_tops.py#L100-L109",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "topmt-9113f9aaa801",
@@ -15480,7 +15776,7 @@
       "url": "https://github.com/aeghnnsw/TopMT/blob/864bc43b86ac3d8ba5aa95c5ce7990bb62f49b78/scripts/assign_from_tops.py#L271-L276",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "topmt-3920b41a4102",
@@ -15488,7 +15784,7 @@
       "url": "https://github.com/aeghnnsw/TopMT/blob/864bc43b86ac3d8ba5aa95c5ce7990bb62f49b78/README.md#L56-L64",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "topmt-d07b687b7527",
@@ -15496,7 +15792,7 @@
       "url": "https://github.com/aeghnnsw/TopMT/blob/864bc43b86ac3d8ba5aa95c5ce7990bb62f49b78/scripts/sample_tops.py#L99-L109",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "flowr-16c7b7db1170",
@@ -15568,7 +15864,7 @@
       "url": "https://github.com/sekijima-lab/DiffInt/blob/da22371699320eb60b3ce53fe2a73b6cabbe31d3/test_npz.py#L53-L105",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffint-bc77ba12ec67",
@@ -15576,7 +15872,7 @@
       "url": "https://github.com/sekijima-lab/DiffInt/blob/da22371699320eb60b3ce53fe2a73b6cabbe31d3/process_crossdock.py#L274-L286",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffint-faab70db2fb9",
@@ -15584,7 +15880,7 @@
       "url": "https://github.com/sekijima-lab/DiffInt/blob/da22371699320eb60b3ce53fe2a73b6cabbe31d3/test_npz.py#L60-L90",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffint-300eead9721b",
@@ -15592,7 +15888,7 @@
       "url": "https://github.com/sekijima-lab/DiffInt/blob/da22371699320eb60b3ce53fe2a73b6cabbe31d3/README.md#L72-L87",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffint-b8b397156538",
@@ -15600,7 +15896,7 @@
       "url": "https://github.com/sekijima-lab/DiffInt/blob/da22371699320eb60b3ce53fe2a73b6cabbe31d3/README.md#L72-L83",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "irdiff-13e229414ab0",
@@ -15640,7 +15936,15 @@
       "url": "https://github.com/stonewiseAIDrugDesign/Lingo3DMol/blob/15de885feaa9cffc26cdf4ce113726ecdacbe06f/run.sh",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "lingo3dmol-57727894085c",
+      "title": "Lingo3DMol · run.sh L1-L4",
+      "url": "https://github.com/stonewiseAIDrugDesign/Lingo3DMol/blob/15de885feaa9cffc26cdf4ce113726ecdacbe06f/run.sh#L1-L4",
+      "kind": "code",
+      "version": "Evidence link · github.com",
+      "checked": "2026-12-24"
     },
     {
       "id": "lingo3dmol-15431b912356",
@@ -15648,7 +15952,7 @@
       "url": "https://github.com/stonewiseAIDrugDesign/Lingo3DMol/blob/15de885feaa9cffc26cdf4ce113726ecdacbe06f/readme.md#L22-L35",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "surfgen-f5cdf17f942c",
@@ -15696,7 +16000,15 @@
       "url": "https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/sample_main.py#L39-L65",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "epmolgen-d9b2575bfd14",
+      "title": "EPMolGen · finetuning.py L33-L35",
+      "url": "https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/finetuning.py#L33-L35",
+      "kind": "code",
+      "version": "Evidence link · github.com",
+      "checked": "2026-12-24"
     },
     {
       "id": "epmolgen-7ad6531d763c",
@@ -15704,7 +16016,7 @@
       "url": "https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/sample_main.py#L52-L65",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "epmolgen-55da5fa64dcd",
@@ -15712,7 +16024,7 @@
       "url": "https://github.com/atzhenyuyang/EPMolGen/blob/b512cd64cc2282edc3982d07e777ed8fc8bdfaf5/README.md#L89-L98",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "ed2mol-4d9e6927456b",
@@ -15720,7 +16032,7 @@
       "url": "https://github.com/pineappleK/ED2Mol/blob/3205639a1bf0d8d126f67e7f2a88e48387f5e32a/configs/denovo.yml#L5-L17",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "ed2mol-5a30338346af",
@@ -15728,7 +16040,7 @@
       "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs42256-025-01095-7/MediaObjects/42256_2025_1095_MOESM1_ESM.pdf",
       "kind": "article",
       "version": "Evidence link · static-content.springer.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "edmolgpt-8d430daa4ddc",
@@ -15736,7 +16048,7 @@
       "url": "https://github.com/JiahaoChen1/EDMolGPT/blob/c57061a21b8e97ef64cd8a19b346852ec7858595/main.py#L77-L95",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "edmolgpt-03a902822bdf",
@@ -15744,7 +16056,7 @@
       "url": "https://github.com/JiahaoChen1/EDMolGPT/blob/c57061a21b8e97ef64cd8a19b346852ec7858595/README.md#L105-L118",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "dynamicflow-d0542e1d6fe8",
@@ -15752,7 +16064,7 @@
       "url": "https://arxiv.org/pdf/2503.03989",
       "kind": "article",
       "version": "Evidence link · arxiv.org",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "ar-d08d27020879",
@@ -15840,7 +16152,23 @@
       "url": "https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/configs/sample_fb_crossdocked.yaml#L1-L22",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "funcbind-da60ab620e52",
+      "title": "FuncBind · dataset_crossdocked.py L13-L31",
+      "url": "https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/dataset/dataset_crossdocked.py#L13-L31",
+      "kind": "code",
+      "version": "Evidence link · github.com",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "funcbind-68bdf691993c",
+      "title": "FuncBind · metrics_crossdocked.py L58-L78",
+      "url": "https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/funcbind/metrics/metrics_crossdocked.py#L58-L78",
+      "kind": "code",
+      "version": "Evidence link · github.com",
+      "checked": "2026-12-24"
     },
     {
       "id": "funcbind-35d05a3f6f0f",
@@ -15848,7 +16176,7 @@
       "url": "https://github.com/prescient-design/funcbind/blob/fe6c715ffaba1d42665ef7aea31079115e9b89b4/README.md#L78-L87",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "smiles3d-73b659f09a4e",
@@ -15984,7 +16312,7 @@
       "url": "https://github.com/sekijima-lab/DiffPharma/blob/3ef781142cab3accaddab03b8ec4be860e878eed/test_npz.py#L54-L99",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffpharma-f0ae3fc9c101",
@@ -15992,7 +16320,7 @@
       "url": "https://github.com/sekijima-lab/DiffPharma/blob/3ef781142cab3accaddab03b8ec4be860e878eed/process_crossdock.py#L274-L286",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffpharma-a83bfb4c1a29",
@@ -16000,7 +16328,7 @@
       "url": "https://github.com/sekijima-lab/DiffPharma/blob/3ef781142cab3accaddab03b8ec4be860e878eed/test_npz.py#L61-L124",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "bind-c4da569f9740",
@@ -16080,7 +16408,7 @@
       "url": "https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/GraphBP/runner.py#L111-L162",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "graphbp-a36045b25a46",
@@ -16088,7 +16416,7 @@
       "url": "https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/GraphBP/main_gen.py#L16-L31",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "graphbp-f6ec5caab7a9",
@@ -16096,7 +16424,7 @@
       "url": "https://github.com/divelab/GraphBP/blob/c5a2a2a1a5781d471754ed091ce4f79d15c5e341/README.md#L1-L7",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "flag-a076aa12f9f7",
@@ -16104,7 +16432,15 @@
       "url": "https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/motif_sample.py#L495-L517",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "flag-826c3e213963",
+      "title": "FLAG · sample.yml L1-L4",
+      "url": "https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/configs/sample.yml#L1-L4",
+      "kind": "code",
+      "version": "Evidence link · github.com",
+      "checked": "2026-12-24"
     },
     {
       "id": "flag-9b1084236382",
@@ -16112,7 +16448,7 @@
       "url": "https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/motif_sample.py#L135-L148",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "flag-b4b3bd908a81",
@@ -16120,7 +16456,7 @@
       "url": "https://github.com/zaixizhang/FLAG/blob/be031f90e0cc822ffbca11c9bf47ceeb809987d5/README.md#L37-L43",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "molcode-a15e7947d13b",
@@ -16128,7 +16464,7 @@
       "url": "https://arxiv.org/pdf/2304.12436",
       "kind": "article",
       "version": "Evidence link · arxiv.org",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "d3fg-ea78413a93a4",
@@ -16136,15 +16472,7 @@
       "url": "https://github.com/EDAPINENUT/D3FG/blob/4a14484cd3e6bb0f214b52dc11de472b3bbafa67/d3fg.zip",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
-    },
-    {
-      "id": "d3fg-850dd9fce858",
-      "title": "D3FG · 2306.13769",
-      "url": "https://arxiv.org/pdf/2306.13769",
-      "kind": "article",
-      "version": "Evidence link · arxiv.org",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffbp-57239c442cad",
@@ -16152,7 +16480,7 @@
       "url": "https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/configs/denovo/test/diffbp.yml#L1-L19",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffbp-b151d863be2c",
@@ -16160,15 +16488,15 @@
       "url": "https://github.com/EDAPINENUT/CBGBench/blob/809cfdf75787a5ef13253241a375e40aeef2bc30/configs/denovo/test/diffbp.yml#L6-L12",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
-      "id": "diffbp-ed049b1198be",
-      "title": "DiffBP · 2211.11214",
-      "url": "https://arxiv.org/pdf/2211.11214",
-      "kind": "article",
-      "version": "Evidence link · arxiv.org",
-      "checked": "2026-12-21"
+      "id": "diffbp-6e1adcd9f216",
+      "title": "DiffBP · evaluate_chem_single.py L44-L63",
+      "url": "https://github.com/EDAPINENUT/CBGBench/blob/983fca2a066e1ba9c9f06b2a61ef207ff3c86264/evaluate_scripts/evaluate_chem_single.py#L44-L63",
+      "kind": "code",
+      "version": "Evidence link · github.com",
+      "checked": "2026-12-24"
     },
     {
       "id": "ipdiff-98c380d2f5a2",
@@ -16248,7 +16576,7 @@
       "url": "https://github.com/keiserlab/autofragdiff/blob/84f0885cb12e6ac4abc7558870f8d304c78c8a38/extend_scaffold_crossdock.py#L82-L102",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "autofragdiff-8d51df678346",
@@ -16256,7 +16584,7 @@
       "url": "https://github.com/keiserlab/autofragdiff/blob/84f0885cb12e6ac4abc7558870f8d304c78c8a38/extend_scaffold_crossdock.py#L43-L52",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "autofragdiff-f26f91a16b16",
@@ -16264,7 +16592,7 @@
       "url": "https://github.com/keiserlab/autofragdiff/blob/84f0885cb12e6ac4abc7558870f8d304c78c8a38/README.md#L124-L129",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-23"
+      "checked": "2026-12-24"
     },
     {
       "id": "binddm-ef24122506d2",
@@ -16272,7 +16600,7 @@
       "url": "https://github.com/YangLing0818/BindDM/blob/bd0d53f9ba07ab45886036b987bf14ac21146a5a/sample.py#L134-L166",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "binddm-5b5384651a86",
@@ -16280,7 +16608,7 @@
       "url": "https://github.com/YangLing0818/BindDM/blob/bd0d53f9ba07ab45886036b987bf14ac21146a5a/configs/training.yml#L1-L5",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "binddm-3f8656853120",
@@ -16288,7 +16616,7 @@
       "url": "https://github.com/YangLing0818/BindDM/blob/bd0d53f9ba07ab45886036b987bf14ac21146a5a/evaluate.py#L110-L126",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "binddm-97da926c9031",
@@ -16296,7 +16624,7 @@
       "url": "https://github.com/YangLing0818/BindDM/blob/bd0d53f9ba07ab45886036b987bf14ac21146a5a/configs/sampling.yml",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "decompopt-9ce904682fae",
@@ -16336,7 +16664,7 @@
       "url": "https://github.com/MoleculeAI/TAGMol/blob/58cf0d75d829b711444bc5e7eb90a50073c43762/scripts/sample_multi_guided_diffusion.py#L173-L217",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "tagmol-2094b22713f9",
@@ -16344,7 +16672,7 @@
       "url": "https://github.com/MoleculeAI/TAGMol/blob/58cf0d75d829b711444bc5e7eb90a50073c43762/configs/training.yml#L1-L5",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "tagmol-83ef461aeb3e",
@@ -16352,7 +16680,7 @@
       "url": "https://github.com/MoleculeAI/TAGMol/blob/58cf0d75d829b711444bc5e7eb90a50073c43762/scripts/evaluate_diffusion.py#L108-L125",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "tagmol-6ea8dfea9ee8",
@@ -16360,7 +16688,7 @@
       "url": "https://github.com/MoleculeAI/TAGMol/blob/58cf0d75d829b711444bc5e7eb90a50073c43762/configs/noise_guide_multi/sampling_guided_qed_0.33_sa_0.33_ba_0.34.yml",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "tagmol-e8c2d9a5029f",
@@ -16368,7 +16696,7 @@
       "url": "https://github.com/MoleculeAI/TAGMol/blob/58cf0d75d829b711444bc5e7eb90a50073c43762/README.md#L91-L110",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "diffgui-8e6436ff98e9",
@@ -16440,7 +16768,7 @@
       "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/b6d0df730c5976ad918bbf4fb30afe7d-Supplemental-Conference.zip",
       "kind": "code",
       "version": "Evidence link · proceedings.neurips.cc",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "omtra-97578654767d",
@@ -16488,7 +16816,23 @@
       "url": "https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/scripts/generation_from_pdb.py#L670-L695",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "neat-pocket-4b71b8a632a8",
+      "title": "NEAT-POCKET · dataset_spindr.py L182-L201",
+      "url": "https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/src/neat/dataset/dataset_spindr.py#L182-L201",
+      "kind": "code",
+      "version": "Evidence link · github.com",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "neat-pocket-882ca598e1dc",
+      "title": "NEAT-POCKET · evaluation.py L876-L887",
+      "url": "https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/scripts/evaluation.py#L876-L887",
+      "kind": "code",
+      "version": "Evidence link · github.com",
+      "checked": "2026-12-24"
     },
     {
       "id": "neat-pocket-54565e87e37a",
@@ -16496,7 +16840,7 @@
       "url": "https://github.com/molinfo-vienna/NEAT-POCKET/blob/7414f83c6ead18b57120394972dc00ddef7bb0c8/scripts/config_files/config_generation_from_pdb.yaml#L9-L13",
       "kind": "code",
       "version": "Evidence link · github.com",
-      "checked": "2026-12-21"
+      "checked": "2026-12-24"
     },
     {
       "id": "conditar-9e44a33429d4",
